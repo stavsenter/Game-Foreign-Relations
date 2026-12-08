@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://toys/style/_shared/mood_rig.gd" id="1_rig"]
+
+[node name="siren_crunch" type="Node"]
+script = ExtResource("1_rig")
+title = "Siren crunch"
+about = "Heavier jank (256x192, stronger jitter, grain). Instant switch, then red siren lights pulse on every pole."
+transition = "siren"
+res = Vector2i(256, 192)
+snap = Vector2(160, 120)
+grain = 0.05

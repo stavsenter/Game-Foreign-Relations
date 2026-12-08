@@ -1,0 +1,1 @@
+Heavier jank (256x192, stronger jitter, grain). Instant switch, then red siren lights pulse on every pole.

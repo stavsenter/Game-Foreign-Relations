@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://toys/style/_shared/mood_rig.gd" id="1_rig"]
+
+[node name="slow_drain" type="Node"]
+script = ExtResource("1_rig")
+title = "Slow drain"
+about = "Medium PS1 jank. The color drains and the grey fog rolls in over 4 seconds, so you watch the city turn."
+transition = "drain"
+

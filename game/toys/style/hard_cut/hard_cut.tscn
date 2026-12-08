@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://toys/style/_shared/mood_rig.gd" id="1_rig"]
+
+[node name="hard_cut" type="Node"]
+script = ExtResource("1_rig")
+title = "Hard cut"
+about = "Medium PS1 jank. Calm to manhunt in one frame: the jarring contrast as a light switch."
+transition = "cut"
+

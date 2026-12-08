@@ -1,0 +1,43 @@
+{
+  "_note": "Places where the invented script appears. Each run shows a few of them. Placeholder content.",
+  "per_run": 5,
+  "contexts": [
+    { "id": "door", "place": "A door on the main street",
+      "caption": "A red door, padlocked. A soldier sits in front of it, eating his lunch very slowly.",
+      "words": ["forbidden", "enter"] },
+    { "id": "pump", "place": "The pump in the square",
+      "caption": "A hand pump and a bucket nobody uses. People walk the long way round it.",
+      "words": ["water", "forbidden"] },
+    { "id": "plinth", "place": "The statue's plinth",
+      "caption": "Everyone who passes stops here and bows. The soldier too. A dog, very nearly.",
+      "words": ["bow", "leader"] },
+    { "id": "pole", "place": "Under the loudspeaker",
+      "caption": "Painted on the pole under the speaker. It plays at dusk, and then the sirens start. The street empties of foreign faces first.",
+      "words": ["foreigner", "forbidden", "night"] },
+    { "id": "poster", "place": "A poster on the market wall",
+      "caption": "A sunrise. A smiling worker. The Leader waving at a wheat field the size of a country.",
+      "words": ["glory", "leader", "glory"] },
+    { "id": "airport_sign", "place": "A sign at the checkpoint",
+      "caption": "A painted airplane, and a little man with a suitcase walking through a gate.",
+      "words": ["foreigner", "enter"] },
+    { "id": "shrine", "place": "The shrine by the river",
+      "caption": "Bitter incense. A cup of water in front of the Leader's portrait. People bow, then drink.",
+      "words": ["bow", "water", "leader"] },
+    { "id": "notice", "place": "Notice board at the bus shelter",
+      "caption": "A drawing of a moon. A drawing of a house. An arrow pointing into the house.",
+      "words": ["night", "enter"] },
+    { "id": "banner", "place": "A banner over the road",
+      "caption": "Red cloth, gold letters, strung between two lamp posts that have never been lit.",
+      "words": ["glory", "night"] }
+  ],
+  "confirm_lines": {
+    "leader": "The big round one is the Leader. Of course it's the biggest.",
+    "forbidden": "It means forbidden. Most doors here are.",
+    "enter": "Enter. Seen on doors I may not use and a gate I may not reach.",
+    "water": "Water. Printed on the pump nobody uses. Noted.",
+    "night": "Night. They paint it on the curfew notices, in case you forget it is dark.",
+    "foreigner": "Foreigner. Me. Painted next to 'forbidden' more often than I'd like.",
+    "bow": "Bow. Mandatory, judging by the dog.",
+    "glory": "Glory. It appears wherever there is nothing else to report."
+  }
+}

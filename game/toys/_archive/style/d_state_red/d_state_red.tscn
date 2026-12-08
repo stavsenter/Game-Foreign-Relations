@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://toys/_archive/style/_shared/style_rig.gd" id="1_rig"]
+
+[node name="StyleToy" type="Node"]
+script = ExtResource("1_rig")
+start_profile = "d_state_red"

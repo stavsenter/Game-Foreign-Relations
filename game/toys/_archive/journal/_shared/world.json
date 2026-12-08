@@ -1,0 +1,247 @@
+{
+  "_note": "Fake sample world for the journal toys. Not canon: placeholder content in the reporter's voice. Edit freely.",
+  "sections": ["Rules", "Words", "People", "Places", "Rumors", "Visions", "Lessons"],
+  "status_order": ["heard", "observed", "confirmed", "photographed"],
+  "status_labels": {
+    "heard": "HEARD (rumor)",
+    "observed": "OBSERVED",
+    "confirmed": "CONFIRMED",
+    "photographed": "PHOTOGRAPHED (proof)"
+  },
+  "section_status_labels": {
+    "Visions": { "observed": "WHAT I SAW", "confirmed": "WHAT I SAW", "photographed": "ON FILM" },
+    "Lessons": { "confirmed": "LESSON" }
+  },
+  "entries": {
+    "rule_statue": {
+      "section": "Rules", "title": "Bow to the statue",
+      "hint": "Something about the statue in the square.",
+      "links": ["place_square", "lesson_statue", "vision_statue"],
+      "text": {
+        "heard": "The old woman at the bus shelter says everyone bows to the statue. She said it the way you'd say water is wet.",
+        "observed": "Everyone who crosses the square stops at the statue and bows. Children. Soldiers. A dog, very nearly.",
+        "confirmed": "Bowing to the Leader's statue is mandatory. Learned too late."
+      }
+    },
+    "rule_newspaper": {
+      "section": "Rules", "title": "Never fold the Leader's face",
+      "hint": "Why does everyone hold their newspaper so carefully?",
+      "links": ["person_ferryman", "place_market", "lesson_newspaper"],
+      "text": {
+        "heard": "The ferryman unfolds his newspaper like a surgeon. 'Careful,' he said. Careful of what, he didn't say.",
+        "observed": "A man was led out of the market for creasing a newspaper. The crease ran through the Leader's face.",
+        "confirmed": "Folding, creasing or wrapping anything in the Leader's face is a crime. There is a form for it. The form also has his face on it."
+      }
+    },
+    "rule_curfew": {
+      "section": "Rules", "title": "The second siren",
+      "hint": "Two sirens at dusk. Why two?",
+      "links": ["place_checkpoint", "lesson_curfew"],
+      "text": {
+        "heard": "Curfew starts at the siren. Which siren, nobody agrees. Nobody wants to be the one who finds out.",
+        "confirmed": "Curfew is the second siren. The first is a rehearsal. Nobody tells you it is a rehearsal."
+      }
+    },
+    "rule_camera": {
+      "section": "Rules", "title": "Soldiers are not scenery",
+      "hint": "The guard keeps looking at my camera.",
+      "links": ["place_checkpoint", "lesson_photo"],
+      "text": {
+        "observed": "The checkpoint guard watched my camera the way you watch a snake you aren't sure is dead.",
+        "confirmed": "Photographing a soldier is espionage. A roll of film is worth eleven years."
+      }
+    },
+    "word_forbidden": {
+      "section": "Words", "title": "The mark on the doors", "word": "forbidden",
+      "hint": "The same mark on every locked door.",
+      "links": ["rumor_water"],
+      "text": {
+        "observed": "The same word painted on three doors and one well. 'Forbidden', probably. Or 'property of the State'. Here they may be one word.",
+        "confirmed": "It means forbidden. The well was forbidden. I drank from the well."
+      }
+    },
+    "word_leader": {
+      "section": "Words", "title": "The glyph above all glyphs", "word": "leader",
+      "hint": "One glyph is always written bigger.",
+      "links": ["rule_statue"],
+      "text": {
+        "observed": "One glyph is always written larger than the others and never at the bottom of a line. The Leader, then. Even the alphabet knows its place."
+      }
+    },
+    "word_water": {
+      "section": "Words", "title": "The word on the pump", "word": "water",
+      "hint": "Something is stamped on the pump.",
+      "links": ["rumor_water"],
+      "text": {
+        "observed": "Stamped on the pump. 'Water', surely. Though here 'surely' is doing a lot of work."
+      }
+    },
+    "person_old_woman": {
+      "section": "People", "title": "The old woman at the bus shelter",
+      "hint": "Someone is always waiting at the shelter. No bus ever comes.",
+      "links": ["rule_statue", "rumor_fence"],
+      "text": {
+        "observed": "Waits at the bus shelter. There has been no bus since before she was born. She talks to foreigners, which is either brave or her job."
+      }
+    },
+    "person_ferryman": {
+      "section": "People", "title": "The ferryman",
+      "hint": "Someone crosses the river at night.",
+      "links": ["rule_newspaper", "rumor_water"],
+      "text": {
+        "heard": "They say a ferryman crosses the river at night for the right price. Nobody says what the price is.",
+        "observed": "The ferryman takes cigarettes, not money. He counted mine twice and kept the count to himself."
+      }
+    },
+    "person_minder": {
+      "section": "People", "title": "My minder",
+      "hint": "Did anyone else survive the crash?",
+      "links": ["rule_camera"],
+      "text": {
+        "observed": "My minder survived the crash. He was very concerned about the itinerary. We are, he says, forty minutes behind schedule."
+      }
+    },
+    "place_square": {
+      "section": "Places", "title": "The village square",
+      "hint": "There is a village east of the crash.",
+      "links": ["rule_statue", "word_water", "person_old_woman"],
+      "text": {
+        "observed": "A statue, a pump, a loudspeaker and nothing to buy. Everything faces the statue, including the benches."
+      }
+    },
+    "place_market": {
+      "section": "Places", "title": "The fish market",
+      "hint": "There is a market down by the river.",
+      "links": ["rule_newspaper", "person_ferryman"],
+      "text": {
+        "observed": "No fish. A great many people selling the idea of fish. Everything is wrapped in newspaper, very carefully."
+      }
+    },
+    "place_checkpoint": {
+      "section": "Places", "title": "The airport road checkpoint",
+      "hint": "The road west is watched.",
+      "links": ["rule_curfew", "rule_camera", "rumor_fence"],
+      "text": {
+        "observed": "Two guards, one barrier, one portrait. The guards change at dusk, and for a minute nobody is watching the ditch."
+      }
+    },
+    "rumor_fence": {
+      "section": "Rumors", "title": "A hole in the airport fence",
+      "hint": "Where does the ditch lead?",
+      "links": ["place_checkpoint"],
+      "text": {
+        "heard": "They say the airport fence is cut near the old hangar. They also say the Leader can stop rain.",
+        "confirmed": "The fence is cut near the old hangar. Footprints going in. None coming out."
+      }
+    },
+    "rumor_water": {
+      "section": "Rumors", "title": "Bitter water, bright dreams",
+      "hint": "Nobody in the square drinks from the pump.",
+      "links": ["vision_statue", "word_water"],
+      "text": {
+        "heard": "The ferryman says never to drink from the pump. 'Bitter water, bright dreams.' Then he laughed, which was worse.",
+        "confirmed": "The pump water is bitter and my tongue went numb. An hour later the statue moved. I am filing these two facts together, not connecting them. Yet."
+      }
+    },
+    "vision_statue": {
+      "section": "Visions", "title": "The statue turned its head",
+      "hint": "Something about the statue is wrong.",
+      "links": ["rumor_water", "rule_statue"],
+      "text": {
+        "observed": "The statue turned its head to watch me cross the square. Stone does not do that. I wrote it down anyway.",
+        "photographed": "Photographed the statue while it was watching me. On film it faces forward. Of course it does."
+      }
+    },
+    "lesson_statue": { "section": "Lessons", "title": "", "links": [], "text": { "confirmed": "Learned: bowing to the statue is mandatory. Learned too late." } },
+    "lesson_newspaper": { "section": "Lessons", "title": "", "links": [], "text": { "confirmed": "Learned: wrapped a fish in the Leader's face. Eleven years, commuted to a ditch." } },
+    "lesson_curfew": { "section": "Lessons", "title": "", "links": [], "text": { "confirmed": "Learned: there are two sirens. The first one is free." } },
+    "lesson_photo": { "section": "Lessons", "title": "", "links": [], "text": { "confirmed": "Learned: soldiers do not like to be remembered." } },
+    "lesson_help": { "section": "Lessons", "title": "", "links": [], "text": { "confirmed": "Learned: help arrives quickly here. Help is the army." } },
+    "lesson_money": { "section": "Lessons", "title": "", "links": [], "text": { "confirmed": "Learned: foreign money is a crime. So is the foreigner holding it." } },
+    "lesson_press": { "section": "Lessons", "title": "", "links": [], "text": { "confirmed": "Learned: the press pass is not a pass. It is a confession." } },
+    "lesson_dawn": { "section": "Lessons", "title": "", "links": [], "text": { "confirmed": "Learned: the ferry does not wait for you to finish your sentence." } }
+  },
+  "discoveries": [
+    { "id": "talk_old_woman", "label": "Talk to the old woman at the bus shelter",
+      "grants": [
+        { "entry": "person_old_woman", "status": "observed", "scrap": "An old woman at the bus shelter. No bus has come in years. She talks to me anyway." },
+        { "entry": "rule_statue", "status": "heard", "scrap": "Old woman: 'Everyone bows to him. Even the birds.'" },
+        { "entry": "rumor_fence", "status": "heard", "scrap": "Old woman, quieter: 'The airport fence. The old hangar. Cut.'" }
+      ] },
+    { "id": "watch_square", "label": "Watch the square from the bus shelter",
+      "grants": [
+        { "entry": "place_square", "status": "observed", "scrap": "Square: statue, pump, loudspeaker. The benches face the statue." },
+        { "entry": "rule_statue", "status": "observed", "scrap": "Everyone stops at the statue and bows. Even a soldier did." },
+        { "entry": "word_leader", "status": "observed", "scrap": "On the plinth: one glyph bigger than the rest, always on top." }
+      ] },
+    { "id": "die_statue", "label": "Walk straight past the statue", "death": true,
+      "cause": "Shot in the village square for walking past the statue without bowing. The paperwork took longer than the walk.",
+      "grants": [
+        { "entry": "rule_statue", "status": "confirmed", "scrap": "Walked past the statue. Did not bow. (Last thing written.)" },
+        { "entry": "lesson_statue", "status": "confirmed" }
+      ] },
+    { "id": "read_doors", "label": "Read the painted doors on the main street",
+      "grants": [
+        { "entry": "word_forbidden", "status": "observed", "scrap": "The same painted word on three locked doors and one well." }
+      ] },
+    { "id": "drink_pump", "label": "Drink from the pump",
+      "grants": [
+        { "entry": "word_water", "status": "observed", "scrap": "A word stamped on the pump. Water?" },
+        { "entry": "rumor_water", "status": "confirmed", "scrap": "Pump water: bitter. Tongue numb for an hour." },
+        { "entry": "vision_statue", "status": "observed", "scrap": "The statue turned its head to look at me. I am writing this down calmly." }
+      ] },
+    { "id": "photo_statue", "label": "Photograph the statue",
+      "grants": [
+        { "entry": "vision_statue", "status": "photographed", "scrap": "Photo of the statue. On film it faces forward." }
+      ] },
+    { "id": "ferryman", "label": "Barter with the ferryman",
+      "grants": [
+        { "entry": "person_ferryman", "status": "observed", "scrap": "The ferryman refused my money. Took two cigarettes. Counted them twice." },
+        { "entry": "rule_newspaper", "status": "heard", "scrap": "Ferryman, unfolding his newspaper: 'Careful.'" },
+        { "entry": "rumor_water", "status": "heard", "scrap": "Ferryman: 'Never drink from the pump. Bitter water, bright dreams.'" }
+      ] },
+    { "id": "market", "label": "Walk the fish market",
+      "grants": [
+        { "entry": "place_market", "status": "observed", "scrap": "Fish market. No fish. Everything wrapped in newspaper." },
+        { "entry": "rule_newspaper", "status": "observed", "scrap": "A man taken away for creasing a newspaper. The crease was through the Leader's face." }
+      ] },
+    { "id": "die_fish", "label": "Wrap a fish in yesterday's newspaper", "death": true,
+      "cause": "Arrested for wrapping a fish in the Leader's face. Sentenced to eleven years. Served nine minutes.",
+      "grants": [
+        { "entry": "rule_newspaper", "status": "confirmed", "scrap": "Wrapped a fish in a newspaper. The face was on the inside. That did not help." },
+        { "entry": "lesson_newspaper", "status": "confirmed" }
+      ] },
+    { "id": "loudspeaker", "label": "Listen to the loudspeaker at dusk",
+      "grants": [
+        { "entry": "rule_curfew", "status": "heard", "scrap": "Loudspeaker, at length. Then two sirens. People argue about which one counts." }
+      ] },
+    { "id": "die_curfew", "label": "Stay out after the first siren", "death": true,
+      "cause": "Stayed out after the first siren, to be safe. Was still out after the second. Shot for punctuality.",
+      "grants": [
+        { "entry": "rule_curfew", "status": "confirmed", "scrap": "First siren: nothing happened. Second siren: something happened." },
+        { "entry": "lesson_curfew", "status": "confirmed" }
+      ] },
+    { "id": "minder", "label": "Check on your minder in the wreck",
+      "grants": [
+        { "entry": "person_minder", "status": "observed", "scrap": "Minder alive. Upside down. Worried we are behind schedule." }
+      ] },
+    { "id": "checkpoint", "label": "Watch the checkpoint from the ditch",
+      "grants": [
+        { "entry": "place_checkpoint", "status": "observed", "scrap": "Checkpoint: two guards, one barrier. Shift change at dusk leaves the ditch unwatched." },
+        { "entry": "rule_camera", "status": "observed", "scrap": "The guard never stopped looking at my camera." }
+      ] },
+    { "id": "die_photo", "label": "Photograph the checkpoint guard", "death": true,
+      "cause": "Detained for espionage. Your camera was tried separately, and also found guilty.",
+      "grants": [
+        { "entry": "rule_camera", "status": "confirmed", "scrap": "Raised the camera at the guard. (Pages after this are missing.)" },
+        { "entry": "place_checkpoint", "status": "observed", "scrap": "The checkpoint, from much closer than I wanted." },
+        { "entry": "lesson_photo", "status": "confirmed" }
+      ] },
+    { "id": "fence", "label": "Follow the ditch to the old hangar",
+      "grants": [
+        { "entry": "rumor_fence", "status": "confirmed", "scrap": "The airport fence IS cut, by the old hangar. Footprints in, none out." }
+      ] },
+    { "id": "searched", "label": "Get searched at the checkpoint", "confiscate": true,
+      "cause": "The guard took the notebook. He read it upside down for a long time, nodding." }
+  ]
+}

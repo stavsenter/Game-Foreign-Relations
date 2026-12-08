@@ -1,38 +1,18 @@
-# 04 · Tone and content
+# 04 · Tone
 
-**Status:** locked direction. Examples and limits can grow.
+## Stav's decisions
 
-## The mix
+- **Dark horror.**
+- **Relentless and brutal**, like Fear & Hunger.
+- Pierced by **a lot of dark humor**: a mix of the regime's absurdity, the reporter's gallows voice, and absurd deaths.
 
-**Relentless and brutal**, like Fear & Hunger: sudden death, no mercy, grim consequences for small mistakes. **Pierced by a lot of dark humor**: absurd propaganda, bureaucratic farce, the regime's ridiculous official myths, the reporter's deadpan notes.
+## Content limits (locked)
 
-The humor never removes the horror. It sharpens it (The Death of Stalin).
+- No real people or events.
+- Torture and the aftermath of torture are shown, but **never of a sexual nature: no sexual violence of any kind**.
+- **No animal cruelty.**
 
-## Where the humor comes from
+## Questions to ask Stav
 
-- **Propaganda:** loudspeaker announcements, cheerful songs over atrocities, posters celebrating impossible harvests.
-- **Bureaucracy:** forms in triplicate before your execution, a guard more worried about paperwork than about you.
-- **The Leader's myths:** miraculous feats stated as plain fact, and the cult taking them literally.
-- **The journal voice:** dry one-liners on each death. Example tone: *"Learned: bowing to the statue is mandatory. Learned too late."*
-- **Death screens:** short, specific, often absurd causes of death or sentencing.
-
-## Where the brutality comes from
-
-- Arbitrary punishment for invisible rules.
-- Labor camps as a constant, real threat.
-- Hunger, cold, injury, and the visions.
-- People you trust being taken, or turning on you.
-
-## Content limits (draft, confirm with Stav)
-
-- Violence: shown, but PS1 abstraction does a lot of work. Implication over gore where possible.
-- **No sexual violence.**
-- No real people, real events or real nations named.
-- Satire aims at power and propaganda, never at ordinary citizens as a people.
-- Torture: implied, cut-away, or text only. Open question how far to go.
-
-## Reference benchmarks
-
-- Brutality: Come and See, Fear & Hunger 2.
-- Humor: The Death of Stalin, Papers, Please's deadpan.
-- Dread: Silent Hill 1, Jacob's Ladder.
+- Concrete examples of the humor; anything never played for a laugh?
+- What does "brutal" look like on screen?

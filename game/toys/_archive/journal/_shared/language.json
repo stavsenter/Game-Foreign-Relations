@@ -1,0 +1,29 @@
+{
+  "_note": "Placeholder invented script for the journal toys. Each glyph is strokes on a 0..4 grid [x1,y1,x2,y2]. The story thread owns the real language.",
+  "glyphs": [
+    [[0,0,4,0],[2,0,2,4]],
+    [[0,4,2,0],[2,0,4,4],[1,2,3,2]],
+    [[0,0,0,4],[0,2,4,2],[4,0,4,4]],
+    [[0,0,4,4],[4,0,0,4]],
+    [[2,0,2,4],[0,1,4,1],[0,3,4,3]],
+    [[0,4,0,0],[0,0,4,4],[4,4,4,0]],
+    [[0,0,4,0],[4,0,4,4],[4,4,0,4]],
+    [[0,2,2,0],[2,0,4,2],[4,2,2,4],[2,4,0,2]],
+    [[0,0,2,2],[4,0,2,2],[2,2,2,4]],
+    [[0,4,4,4],[2,4,2,0],[0,0,1,1],[4,0,3,1]],
+    [[0,0,4,0],[0,4,4,4],[0,0,4,4]],
+    [[2,0,0,4],[2,0,4,4],[2,2,2,4]],
+    [[1,0,3,0],[3,0,4,2],[4,2,3,4],[3,4,1,4],[1,4,0,2],[0,2,1,0],[2,1,2,3],[1,2,3,2]]
+  ],
+  "words": {
+    "leader":    { "glyphs": [12], "meaning": "leader", "scale": 1.6 },
+    "forbidden": { "glyphs": [3, 0], "meaning": "forbidden" },
+    "enter":     { "glyphs": [5, 2], "meaning": "enter" },
+    "water":     { "glyphs": [7, 8], "meaning": "water" },
+    "night":     { "glyphs": [9, 1], "meaning": "night" },
+    "foreigner": { "glyphs": [4, 10, 6], "meaning": "foreigner" },
+    "bow":       { "glyphs": [11, 0], "meaning": "bow" },
+    "glory":     { "glyphs": [1, 7, 1], "meaning": "glory" }
+  },
+  "decoy_meanings": ["bread", "worker", "death", "river"]
+}

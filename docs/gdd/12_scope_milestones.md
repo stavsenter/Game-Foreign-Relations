@@ -1,51 +1,18 @@
-# 12 · Scope and milestones
+# 12 · Work order and the toy-first method
 
-**Status:** proposed order of work. Dates are not set.
+## Stav's decisions
 
-## Project phases (Stav's plan)
+**Work order:** GDD ➜ style and graphics (Blender MCP) ➜ storyboard ➜ structure and gameplay.
 
-1. **GDD** (this folder). ✅ first draft
-2. **Style and graphics** with Blender MCP: style guide, palette, PS1 shader look test, first assets.
-3. **Story and storyboard:** world, characters, events, shot lists.
-4. **Structure and gameplay:** Godot project, systems, the playable game.
+**Toys first.** Every game system (the journal, the camera, movement…) is made into a **"toy"** first, to fine-tune it. Follow **Vlambeer's shotgun approach**: make **multiple toys** that replicate a system until we land on something that **feels good and interesting**.
 
-## Toys first (decided 2026-12-08)
+Working conventions (folders only):
+- Toys live in `game/toys/<system>/<variant>/`, isolated from the main game.
+- What each toy tried and Stav's verdict go in `docs/gameplay/toys/<system>.md`.
+- What a toy tries comes from Stav (rule 1 in the [README](README.md)).
 
-Every system is built as a **toy** before it goes into the game: a tiny, standalone Godot scene that does one thing (the journal, the camera, first-person movement, suspicion, a decision screen, language guessing…), with no story or content around it.
+## Questions to ask Stav
 
-We prototype **shotgun-style** (Vlambeer's approach): make several quick, rough toys for the same system, each trying a different take, play them, keep what feels good and interesting, throw the rest away. Only then does the system move into the real game.
-
-Rules:
-- One toy = one system, one idea, one scene. Hours, not days.
-- Make **several variants** per system before choosing (for example 3 movement toys with different speed, sway and head-bob).
-- Judge by feel: is it fun to touch with nothing else around it?
-- Toys live in `game/toys/<system>/<variant>/` and are disposable. The winner gets rebuilt properly in `game/scenes/` and `game/scripts/`.
-- Record what each toy tried and the verdict in `docs/gameplay/toys/<system>.md`.
-
-First toy list (proposed): first-person movement, camera/photo, journal, decision screen, suspicion + rules, language guessing, PS1 shader look, vision/dose effects.
-
-## First playable target: vertical slice
-
-The smallest thing that proves the game is fun.
-
-- The crash site (3D) + 1 village/checkpoint hub (3D) + 1 exit.
-- 10 to 15 decision events.
-- Journal with Rules, Words and Lessons sections working across runs.
-- Suspicion and 5 to 8 hidden rules.
-- At least 4 distinct deaths, 1 sentence, 1 vision, 1 escape.
-- PS1 shader look in place.
-- **Success test:** a new player dies several times, learns, and escapes in under 10 minutes on a later run, and laughs at least once.
-
-## After the slice
-
-- Add hubs one at a time, each with its own rules, words, people and one exit or key to an exit.
-- Language system depth.
-- Camera and proof endings.
-- Visions and the dose.
-- Audio pass.
-
-## Scope guards
-
-- The world is hand-built and small. No procedural maps.
-- Every new location must fit the under-20-minute solved run.
-- If a system doesn't serve a pillar, cut it.
+- What do you want in the first playable version?
+- Which systems get toys first?
+- For each system: what should the toys try?

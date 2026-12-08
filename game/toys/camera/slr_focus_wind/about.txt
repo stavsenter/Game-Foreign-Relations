@@ -1,0 +1,1 @@
+Stav's SLR: raise it, focus by hand (wheel), shoot, hold Space to wind on. A timer shows how many seconds each photo cost. Keys 1-3 change how fiddly focus and winding are. Result lists what's in frame; the placeholder soldier notices forbidden shots. Tab: journal page. All gray-box placeholders.

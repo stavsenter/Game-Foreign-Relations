@@ -1,0 +1,1 @@
+Honest version: a visible suspicion bar with the number, tier and a log of every rule you broke. Baseline to compare the hidden versions against.

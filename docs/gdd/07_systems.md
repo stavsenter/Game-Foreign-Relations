@@ -1,57 +1,24 @@
-# 07 · Core systems (foundation)
+# 07 · Game systems
 
-**Status:** candidate systems. The gameplay-loop thread decides which ship, and their numbers. Keep the list small: every system must serve a pillar in [01_vision.md](01_vision.md).
+## Stav's decisions
 
-All systems reset each run. Only the journal persists.
+- Systems Stav has named: the **journal** ([06](06_journal.md)), the **camera**, **movement**.
+- Every system is made into **toys first** ([12](12_scope_milestones.md)).
+- The player doesn't know the **language** or the **rules**, and can be **killed or sent to labor on a whim**.
+- **Danger is read from the world** (people's reactions, followers, broadcasts). **No meter.**
+- What happens when a rule is broken **depends on the rule** (rules content: story thread).
+- 3D has **chases and hiding**. Caught by a chaser ➜ a text choice, a last chance.
+- Language: not learnable as such; the gibberish clears through knowledge across runs. No voice acting.
+- **Rules and the manhunt** excite Stav most and get **toys first**. Nothing gets cut.
 
-## Suspicion (state attention)
+- **Camera:** an **old film SLR**. **Manual focus and winding** are fiddly steps that **cost precious seconds**. A photo is **good or bad depending on what's in frame**. Being seen with it depends on the subject: **landmarks are fine; soldiers and misery are forbidden**. **Film** is **found or bought** (e.g. from **smugglers**, a source of gear). Photos are **viewed in the journal**. Uses: several, among them **proof for endings**, **clues for the journal**, **revealing visions** (list still to work out with Stav; the supernatural stays ambiguous).
 
-How much the State has noticed you. The main threat meter.
+Detail: [../gameplay/core_loop.md](../gameplay/core_loop.md). Camera: [../gameplay/toys/camera.md](../gameplay/toys/camera.md).
 
-- Rises from breaking rules, being seen in the wrong place, carrying the wrong thing, speaking English loudly, a foreigner's face.
-- Falls (slowly) from blending in, correct rituals, bribes, papers.
-- Thresholds trigger escalations: questioning ➜ detention ➜ sentence or execution.
-- **Hidden at first.** Players learn the signs (loudspeakers change, people avoid you) before they ever see a number. Open question: ever show a number?
+## Questions to ask Stav
 
-## Rules (the hidden rulebook)
-
-A data table of the country's unwritten laws. Each rule has a trigger, a consequence, and how it can be learned (observed, told, died to). Breaking one you don't know is the primary early death. Knowing it turns a death into a non-event.
-
-## Language
-
-Invented language and script. Words are learned and logged (see [06_journal.md](06_journal.md#language-learning)). Knowing words unlocks dialogue options, signs, documents and passwords.
-
-## Condition (body and mind)
-
-Simple, few states, not a full survival sim.
-
-- **Body:** injured, hungry, cold. Lowers options and adds deadlines.
-- **Dose:** exposure to the hallucinogen through water, food, incense. Raises the chance and intensity of visions. Visions can reveal things *or* mislead *or* kill.
-- Open: one combined meter or two?
-
-## Camera
-
-The reporter's tool, and the pillar-5 verb.
-
-- Limited film per run (for example, 12 shots).
-- Photos create *Photographed (proof)* journal entries and can confirm or debunk visions (does the vision show up on film?).
-- Risk: if the camera is found with the wrong photos, suspicion spikes or you are arrested.
-- Possible ending factor: escaping with proof.
-
-## Inventory and barter
-
-Tiny. A few slots. Cigarettes, cash, food, papers, a stolen uniform piece. Barter matters more than money. Nothing carries over.
-
-## Time
-
-In-world clock per run (open question: hours, a day, several days). Shifts change, curfews start, events happen on schedule, Outer Wilds-style, so timing is knowledge too.
-
-## Randomness
-
-Controlled variation only (see [05_run_structure.md](05_run_structure.md#outer-wilds-rules-we-follow)). All randomness is seeded per run so bugs and runs can be reproduced.
-
-## Open questions
-
-- Is there any violence system (struggle, flee, hide) or only choices and stealth?
-- Stealth in 3D scenes: real-time (hide from patrols) or only exploration with no fail states?
-- Does suspicion carry between scenes within a run? (Proposed: yes.)
+- Which systems do you want in the game?
+- The camera: the full list of what it's for, and how each use works. How should the first-person view itself feel?
+- How do the rules work, and how does the player find them out?
+- Health, hunger, the hallucinogen: do any of these exist as systems?
+- Items, money, inventory?

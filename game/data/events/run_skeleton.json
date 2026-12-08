@@ -1,0 +1,104 @@
+{
+  "_note": "RUN SKELETON. Gray-box placeholder flow only. Every [PLACEHOLDER] / [NOT DESIGNED YET] line is a stand-in for content Stav has not written yet. Only facts Stav decided appear as real text (the crash, the cult, run alone / wait, guest clothing rule, declared missing, manhunt, airport clearing). Numbers (minutes, chances) are tuning placeholders.",
+
+  "knowledge": {
+    "k_crash":        "The cult flipped the car on the way to the airport. (Stav's decision; reporter's voice not written yet.)",
+    "k_bar":          "[PLACE] TRAVEL NODE A leads to the BAR.",
+    "k_airport_route":"[KNOWLEDGE STUB] A way to the AIRPORT (learned from PATRON 1 in the BAR).",
+    "k_rule_clothes": "[RULE, Stav] Guest clothing is only for guests. Caught in it after the crash: hard labor.",
+    "k_missing":      "[RULE, Stav] After a while you are declared missing. Then the manhunt starts and the airport starts clearing of planes.",
+    "k_flights":      "[KNOWLEDGE STUB] Planes stop leaving once the manhunt is on.",
+    "k_end_death":    "[ENDING SEEN] Death.",
+    "k_end_labor":    "[ENDING SEEN] Labor camp.",
+    "k_end_airport":  "[ENDING SEEN] Exit: airport."
+  },
+
+  "nodes": {
+    "crash": {
+      "photo": 11,
+      "learn": ["k_crash"],
+      "text": "[PLACEHOLDER PAGE] On the way to the airport from the guided tour, a cult flipped the car. You are alone.",
+      "choices": [
+        { "label": "Run and go it alone", "to": "hub_a", "minutes": 10 },
+        { "label": "Wait and face the consequences", "to": "wait_stub", "minutes": 30 }
+      ]
+    },
+    "wait_stub": {
+      "photo": 12,
+      "text": "[NOT DESIGNED YET] What waiting leads to is still being brainstormed with Stav. Pick an outcome to test the skeleton.",
+      "choices": [
+        { "label": "(test) Continue to travel", "to": "hub_a", "minutes": 0 },
+        { "label": "(test) Labor camp", "to": "end_labor", "minutes": 0 },
+        { "label": "(test) Death", "to": "end_death", "minutes": 0 }
+      ]
+    },
+    "hub_a": {
+      "photo": 21,
+      "text": "[PLACEHOLDER TRAVEL NODE A]",
+      "choices": [
+        { "label": "Go to the BAR (3D scene)", "scene": "bar", "minutes": 20, "learn": ["k_bar"] },
+        { "label": "[PLACEHOLDER] Get gray clothing", "to": "hub_a", "minutes": 30, "set_flag": "gray_clothes", "hide_if_flag": "gray_clothes" },
+        { "label": "Walk on to TRAVEL NODE B", "to": "hub_b", "minutes": 30, "risk": true },
+        { "label": "Wait (1 hour passes)", "to": "hub_a", "minutes": 60 },
+        { "label": "Go to the AIRPORT", "to": "airport", "minutes": 40, "risk": true, "needs": "k_airport_route" }
+      ]
+    },
+    "hub_b": {
+      "photo": 22,
+      "text": "[PLACEHOLDER TRAVEL NODE B] Two test choices that move the 'declared missing' deadline (Stav: it gets shorter or longer depending on your choices).",
+      "choices": [
+        { "label": "[PLACEHOLDER] A choice that brings the deadline 1 hour closer", "to": "hub_b", "minutes": 15, "deadline_shift": -60 },
+        { "label": "[PLACEHOLDER] A choice that pushes the deadline 1 hour away", "to": "hub_b", "minutes": 15, "deadline_shift": 60 },
+        { "label": "Walk back to TRAVEL NODE A", "to": "hub_a", "minutes": 30, "risk": true }
+      ]
+    },
+    "airport": {
+      "photo": 31,
+      "text": "[PLACEHOLDER AIRPORT, no guide]",
+      "choices": [
+        { "label": "Board a plane (exit stub)", "to": "end_airport", "minutes": 10, "needs_flights": true },
+        { "label": "No planes left. Go back to TRAVEL NODE A", "to": "hub_a", "minutes": 40, "risk": true, "no_flights": true, "learn": ["k_flights"] }
+      ]
+    },
+    "caught": {
+      "photo": 41,
+      "text": "[PLACEHOLDER LAST CHANCE] You are caught. (Stav: being caught cuts to a text choice, a last chance. What it says is not written yet.)",
+      "choices": [
+        { "label": "[PLACEHOLDER] Run (coin flip: escape or death)", "roll": 0.5, "to": "hub_a", "fail_to": "end_death", "minutes": 20 },
+        { "label": "[PLACEHOLDER] Give up", "to": "end_labor", "minutes": 0 }
+      ]
+    },
+    "caught_clothes": {
+      "photo": 42,
+      "learn": ["k_rule_clothes"],
+      "text": "[PLACEHOLDER] You are stopped while still in guest clothing. You are no longer a guest. (Stav's rule: caught before getting gray clothing = hard labor.)",
+      "choices": [
+        { "label": "Continue", "to": "end_labor", "minutes": 0 }
+      ]
+    },
+    "end_death": {
+      "photo": 51, "end": true, "learn": ["k_end_death"],
+      "text": "RUN OVER: DEATH. [PLACEHOLDER, no death text yet]"
+    },
+    "end_labor": {
+      "photo": 52, "end": true, "learn": ["k_end_labor"],
+      "text": "RUN OVER: LABOR CAMP. [STUB] The short playable labor camp section goes here; how it plays and ends is still being brainstormed with Stav. The run ends after it."
+    },
+    "end_airport": {
+      "photo": 53, "end": true, "learn": ["k_end_airport"],
+      "text": "RUN OVER: EXIT, AIRPORT. [STUB] One of the multiple exits. Ending text not written yet."
+    }
+  },
+
+  "bar": {
+    "_note": "Speech lines are placeholders. They are shown scrambled and clear up as the journal grows (Stav: gibberish clears through knowledge).",
+    "talk_minutes": 5,
+    "drink_minutes": 10,
+    "patrons": [
+      { "name": "PATRON 1", "line": "PLACEHOLDER LINE. THIS ONE TEACHES THE AIRPORT KNOWLEDGE STUB.", "learn": "k_airport_route" },
+      { "name": "PATRON 2", "line": "PLACEHOLDER LINE NUMBER TWO." },
+      { "name": "PATRON 3", "line": "PLACEHOLDER LINE NUMBER THREE." }
+    ],
+    "bartender_line": "PLACEHOLDER: ORDER A DRINK."
+  }
+}

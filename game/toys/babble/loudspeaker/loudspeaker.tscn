@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://toys/babble/_shared/babble_rig.gd" id="1_rig"]
+
+[node name="loudspeaker" type="Node"]
+script = ExtResource("1_rig")
+title = "Babble: loudspeaker"
+about = "The murmur pushed through a cheap clipped speaker, like the street loudspeakers. Press E."
+voice = "loudspeaker"

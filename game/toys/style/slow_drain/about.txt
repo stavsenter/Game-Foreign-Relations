@@ -1,0 +1,1 @@
+Medium PS1 jank. The color drains and the grey fog rolls in over 4 seconds, so you watch the city turn.

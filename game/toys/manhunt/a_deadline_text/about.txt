@@ -1,0 +1,1 @@
+The deadline in text: every action costs time, some choices push "declared missing" later or sooner. You only learn it's close from signs in the world. Once declared missing the manhunt starts and planes leave the airport. Toggles: sign density, reveal hidden deadline.

@@ -1,0 +1,1 @@
+Classic screen: still, prose, choices with [Rule]/[Word]/[Item] tags. Toggle knowledge on the left and watch choices unlock or show "there's something I don't know" hints.

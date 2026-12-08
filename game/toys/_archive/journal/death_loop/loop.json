@@ -1,0 +1,103 @@
+{
+  "_note": "A tiny decision-mode run for the death-loop toy. Choices can require journal entries (knowledge gates). {w:id} renders a word in the invented script until the journal knows it. Placeholder content.",
+  "start": "crash",
+  "nodes": {
+    "crash": {
+      "text": "The car is on its roof. The driver is gone. Your minder hangs upside down from his seatbelt, still holding the itinerary.\n\nEast: a village. West: the airport road. Both too far. Both too close.",
+      "choices": [
+        { "text": "Wait by the car for help.",
+          "death": { "cause": "Help arrived within minutes. Help was the army. Cause of death: being found.", "lesson": "lesson_help" } },
+        { "text": "Check on your minder.", "goto": "minder" },
+        { "text": "Walk east, to the village.", "goto": "square" },
+        { "text": "Walk west, along the airport road.", "goto": "checkpoint" }
+      ]
+    },
+    "minder": {
+      "grants": [["person_minder", "observed"]],
+      "text": "He is alive, and furious about the schedule. 'We are forty minutes behind,' he says, upside down. 'Do not photograph anything. Especially not anything.'",
+      "choices": [
+        { "text": "Leave him there. Walk east.", "goto": "square" },
+        { "text": "Leave him there. Walk west.", "goto": "checkpoint" }
+      ]
+    },
+    "square": {
+      "grants": [["place_square", "observed"]],
+      "text": "A statue of the Leader, three times life size. A pump stamped {w:water}. A loudspeaker. An old woman at a bus shelter that has never seen a bus.",
+      "choices": [
+        { "text": "Cross the square to the pump.",
+          "note": { "entry": "rule_statue", "text": "the statue. Remember the statue." },
+          "death": { "cause": "Shot in the village square for walking past the statue without bowing. The paperwork took longer than the walk.", "lesson": "lesson_statue", "grants": [["rule_statue", "confirmed"]] } },
+        { "text": "Bow to the statue. Then cross to the pump.", "requires": ["rule_statue"], "goto": "pump" },
+        { "text": "Talk to the old woman.", "goto": "old_woman" },
+        { "text": "Take the side street down to the river.", "goto": "river" }
+      ]
+    },
+    "old_woman": {
+      "grants": [["person_old_woman", "observed"], ["rule_statue", "heard"], ["rumor_fence", "heard"]],
+      "text": "'Foreigner,' she says, in English, as if it were your name. 'Everyone bows to him. Even the birds.'\n\nThen, quieter: 'You want the airport? The fence is cut. The old hangar. Go when the guards change.'",
+      "choices": [
+        { "text": "Thank her. Go back to the square.", "goto": "square" },
+        { "text": "Take the side street down to the river.", "goto": "river" }
+      ]
+    },
+    "pump": {
+      "text": "The handle is cold. The water smells of pennies and something sweeter. Nobody else in the square is drinking. Everybody else in the square is watching.",
+      "choices": [
+        { "text": "Drink.", "goto": "vision",
+          "note": { "entry": "rumor_water", "text": "bitter water, bright dreams." } },
+        { "text": "Don't. Go down to the river.", "goto": "river" }
+      ]
+    },
+    "vision": {
+      "grants": [["word_water", "observed"], ["rumor_water", "confirmed"], ["vision_statue", "observed"]],
+      "text": "Bitter. Your tongue goes numb. When you look up, the statue has turned its head to watch you.\n\nWhen you blink, it hasn't.",
+      "choices": [
+        { "text": "Go down to the river. Carefully.", "goto": "river" }
+      ]
+    },
+    "river": {
+      "grants": [["place_market", "observed"]],
+      "text": "A fish market with no fish. A ferryman on a flat boat, reading a newspaper with enormous care. The river runs south, toward the border.",
+      "choices": [
+        { "text": "Buy a fish. Ask for it wrapped.",
+          "note": { "entry": "rule_newspaper", "text": "wrapped in what, exactly?" },
+          "death": { "cause": "Arrested for carrying a fish wrapped in the Leader's face. Sentenced to eleven years. Served nine minutes.", "lesson": "lesson_newspaper", "grants": [["rule_newspaper", "confirmed"]] } },
+        { "text": "Offer the ferryman money to cross.",
+          "death": { "cause": "The ferryman reported you for possession of foreign currency. He was given your shoes as a reward.", "lesson": "lesson_money" } },
+        { "text": "Ask the ferryman what he wants.", "goto": "ferry_ask" },
+        { "text": "Offer him cigarettes. Ask to cross at the second siren.", "requires": ["person_ferryman", "rule_curfew"],
+          "escape": "He counts the cigarettes twice. At the first siren he doesn't move. At the second he pushes off, and the village slides away into the dark.\n\nESCAPE: THE RIVER." },
+        { "text": "Head west, to the airport road.", "goto": "checkpoint" }
+      ]
+    },
+    "ferry_ask": {
+      "grants": [["person_ferryman", "observed"], ["rule_curfew", "heard"], ["rule_newspaper", "heard"]],
+      "text": "'Cigarettes,' he says. 'Not money. Money is a crime.' He folds his newspaper like a surgeon. 'I cross after the second siren. Not the first. People who come at the first, I don't see again.'\n\nThen he sees something over your shoulder, and pushes off without you.",
+      "choices": [
+        { "text": "Turn around.",
+          "death": { "cause": "Detained by a river patrol for haggling with a ferryman. The State considers this smuggling, tourism, or both.", "lesson": "lesson_dawn" } }
+      ]
+    },
+    "checkpoint": {
+      "grants": [["place_checkpoint", "observed"], ["rule_camera", "observed"]],
+      "text": "Two guards, one barrier, one portrait. A sign reads {w:foreigner} {w:enter}. The guard on the left watches your camera like it might bite.",
+      "choices": [
+        { "text": "Photograph the checkpoint, for the record.",
+          "note": { "entry": "rule_camera", "text": "he's watching the camera." },
+          "death": { "cause": "Detained for espionage. Your camera was tried separately, and also found guilty.", "lesson": "lesson_photo", "grants": [["rule_camera", "confirmed"]] } },
+        { "text": "Walk up and show your press pass.",
+          "death": { "cause": "Your press pass was examined, admired, and confiscated, along with you. Sentence: twelve years, for journalism.", "lesson": "lesson_press" } },
+        { "text": "Wait in the ditch for the guards to change. Follow it west.", "requires": ["rumor_fence"], "goto": "fence" },
+        { "text": "Go back east, to the village.", "goto": "square" }
+      ]
+    },
+    "fence": {
+      "grants": [["rumor_fence", "confirmed"]],
+      "text": "The ditch runs along the airport fence. By the old hangar, the wire has been cut and folded back. Footprints going in. None coming out.\n\nBeyond it: runway lights, and a cargo plane with its ramp down.",
+      "choices": [
+        { "text": "Go through.",
+          "escape": "You walk up the cargo ramp as if you were supposed to. Nobody stops you. Nobody stops anyone who looks this tired.\n\nESCAPE: THE AIRPORT." }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+The hand-off: walk up to the soldier in 3D, press E. The frame freezes and becomes the decision still. F cycles the freeze look, L swaps overlay vs page layout.

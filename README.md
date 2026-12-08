@@ -25,7 +25,8 @@ Game - Foreign Relations/
 │   ├── inspiration/     notes on games, films, books we borrow mood from
 │   ├── storyboard/      shot lists and scene breakdowns (.md)
 │   │   └── frames/      storyboard images, named 010_airport_road.png etc.
-│   └── notes/           scratch, meeting notes, decision log
+│   ├── notes/           scratch, meeting notes, decision log
+│   └── archive/         Claude-written work kept as learning reference, NOT canon: archive/<area>/
 ├── art/                 ← art SOURCES (never loaded by Godot)
 │   ├── reference/       mood boards, reference photos
 │   ├── concept/         concept sketches and paintings

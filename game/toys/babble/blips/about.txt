@@ -1,0 +1,1 @@
+Short pitched beeps, one per letter. Press E for a line.
