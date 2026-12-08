@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "C:\\Users\\stav8\\AppData\\Local\\Microsoft\\WinGet\\Packages\\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe\\uvx.exe",
+      "args": ["--python", "3.12", "mcp-for-blender"],
+      "env": {
+        "UV_PYTHON_INSTALL_DIR": "C:\\Users\\stav8\\.uv\\python",
+        "UV_TOOL_DIR": "C:\\Users\\stav8\\.uv\\tools"
+      }
+    },
+    "godot": {
+      "command": "C:\\Program Files\\nodejs\\npx.cmd",
+      "args": ["-y", "@coding-solo/godot-mcp@0.1.1"],
+      "env": {
+        "GODOT_PATH": "C:\\Users\\stav8\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\\Godot_v4.7.2-stable_win64.exe"
+      }
+    }
+  }
+}

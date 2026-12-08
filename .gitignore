@@ -1,0 +1,26 @@
+# Godot cache and per-machine files (regenerated on open)
+.godot/
+game/.godot/
+*.translation
+*.import.tmp
+export_credentials.cfg
+.mono/
+
+# Exported builds
+/builds/*
+!/builds/.gitkeep
+
+# Blender backups and autosaves
+*.blend1
+*.blend2
+*.blend@
+
+# Audio / DAW scratch
+*.reapeaks
+*.asd
+
+# OS / sync clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+*.icloud
