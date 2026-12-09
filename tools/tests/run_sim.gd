@@ -225,7 +225,7 @@ func _run() -> void:
 	await shot("street")
 	st.player.global_position = st.EXIT + Vector3(0.5, 0, 0)
 	await frames(10)
-	ok(current_scene != null and current_scene.name == "DecisionScreen", "reaching WAY ON goes back to the text (%s)" % (current_scene.name if current_scene else "none"))
+	ok(current_scene != null and current_scene.name == "DecisionScreen", "reaching WAY OUT goes back to the text (%s)" % (current_scene.name if current_scene else "none"))
 
 	# ---------------------------------------------------------------- text: notebook lost / sold
 	await frames(10)

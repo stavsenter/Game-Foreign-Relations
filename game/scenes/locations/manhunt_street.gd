@@ -6,10 +6,12 @@
 ## The run adds: the NPC thread's character candidates as the people (placeholder cast), the run's
 ## night/day, journal (Tab), murmur in its danger voice when someone calls out, the manhunt grade,
 ## a placeholder WAY ON marker that leads back to the text, and real run endings for the last chance.
-## The manhunt itself still needs work (coordinator): judge it, don't treat it as designed.
-extends "res://toys/manhunt/_shared/street.gd"
+## 2026-12-09: now the manhunt BY EAR (toys/manhunt/e_by_ear, Stav's answers in the "Improve the manhunt"
+## thread): hunters heard not seen (boots, radios, dogs; clear close, a blur far), a dog on your scent
+## trail, a whistle that pulls everyone in, and several open exits (any WAY OUT leads back to the text).
+extends "res://toys/manhunt/_shared/by_ear.gd"
 
-const EXIT := Vector3(42, 0, 30)
+const EXIT: Vector3 = EXITS[0]   # kept for tools/tests/run_sim.gd; every WAY OUT works
 const CAST := {"HUNTER": ["soldier_1_rifle", "soldier_2_guard"], "PERSON": ["npc_1_worker", "npc_2_gray_citizen"],
 	"FOLLOWER": ["npc_2_gray_citizen"], "SLASHER": ["slasher_1_host"]}
 
@@ -30,7 +32,6 @@ func _setup_variant() -> void:
 func _ready() -> void:
 	super._ready()
 	yaw = yaw_to(player.global_position, Vector3.ZERO)   # the toy spawns facing a wall; start looking up the street
-	_marker(EXIT + Vector3(0, 1.1, 0), Vector3(1.2, 2.2, 1.2), Color(0.5, 0.45, 0.3), "WAY ON [placeholder]")
 	_shout = AudioStreamPlayer.new()
 	_shout.volume_db = -7.0
 	add_child(_shout)
@@ -41,7 +42,7 @@ func _ready() -> void:
 
 
 func _help() -> void:
-	help.text = "WASD · Shift run · C/Ctrl crouch · E hide / door / leave · Tab journal · Esc menu   (manhunt toy B, placeholder: reach WAY ON to get through)"
+	help.text = "WASD · Shift run · C/Ctrl crouch · E hide / door / leave · Tab journal · Esc menu   (manhunt by ear: listen for boots, radios, dogs · reach any WAY OUT)"
 
 
 ## People are the NPC thread's candidates (placeholder cast) instead of grey capsules.
@@ -74,15 +75,12 @@ func _airport(_dt: float) -> void:
 	pass   # planes follow the run's clock (RunState), not the toy's timer
 
 
-func _physics_process(dt: float) -> void:
-	super._physics_process(dt)
-	if paused or in_house or _left:
-		return
-	if player.global_position.distance_to(EXIT) < 1.6:
-		_left = true
-		RunState.advance(RunState.STREET_MINUTES)
-		RunState.node = RunState.street_to if RunState.street_to != "" else "hub_a"
-		_to_text()
+## Any WAY OUT gets you through (Stav: any way out of the area).
+func _exit_reached(_e: Vector3) -> void:
+	_left = true
+	RunState.advance(RunState.STREET_MINUTES)
+	RunState.node = RunState.street_to if RunState.street_to != "" else "hub_a"
+	_to_text()
 
 
 ## Someone sees you, points and calls out: their shout is the murmur in its danger voice (Stav).
