@@ -11,7 +11,9 @@
 - **Starting already breaking the rules:** the reporter starts in clothing only permissible for guests. After the crash they are no longer a guest and must get gray clothing like everyone else; caught before that ➜ hard labor.
 - Runs are **short and brutal**; early runs die in minutes.
 - **Time passes per action.** Day and night change the world (curfew, different dangers).
+- **The bar can only be entered at night**, never during the day.
 - A deadline looms: being **declared missing**. It gets shorter or longer depending on the player's choices. Once declared missing, a **manhunt** starts and the **airport starts clearing of airplanes**.
+- The deadline is never shown or signposted on its own: its clues are **in the text itself**, which Stav writes so the player can infer what happened behind the scenes.
 - The whole game takes **8 to 12 hours**; the **first escape comes near the end**, as a hard-earned climax.
 
 Detail: [../gameplay/core_loop.md](../gameplay/core_loop.md).

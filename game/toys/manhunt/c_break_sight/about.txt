@@ -1,1 +1,1 @@
-3D manhunt, hiding = breaking line of sight. No hiding spots: get out of view and stay unseen until the hunters give up searching. Same streets, people, follower, broadcasts and last-chance page as B.
+3D manhunt, hiding = breaking line of sight. No hiding spots: get out of view, crouch (C) behind cars and trash bins, and stay unseen until the hunters give up.

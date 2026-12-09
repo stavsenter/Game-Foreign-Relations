@@ -1,76 +1,116 @@
 ## A gray-box patron. Sits (or stands) still and can be talked to.
 ## The one in group "bar_violent" can be made hostile (placeholder trigger: P in the toy):
-## it then chases the player, loses them when it can't see them, and returns to its seat.
+## it stands up and chases the player, loses them when it can't see them, and returns to its seat.
+## When it catches the player it holds them up in front of it (arms out) while the toy asks
+## what the player does (Stav: he's deciding whether to let you go, choke you out or turn you in).
 extends CharacterBody3D
 
 signal caught_player
 
 var seated := true
 var hostile := false
+var holding := false
 var chase_speed := 3.2   ## placeholder
 var player: CharacterBody3D
 var _home := Vector3.ZERO
 var _home_yaw := 0.0
 var _last_seen := Vector3.ZERO
 var _lost_t := 0.0
+var _h := 1.75
+var _cap: CapsuleShape3D
+var _cs: CollisionShape3D
+var _body: MeshInstance3D
+var _head: MeshInstance3D
+var _nose: MeshInstance3D
+var _arms: Node3D
 var _head_mat: StandardMaterial3D
+var _was_seated := true
 
 func _ready() -> void:
 	_home = global_position
 	_home_yaw = rotation.y
-	var h := 1.15 if seated else 1.75
-	var cs := CollisionShape3D.new()
-	var cap := CapsuleShape3D.new()
-	cap.radius = 0.28
-	cap.height = h
-	cs.shape = cap
-	cs.position.y = h / 2.0
-	add_child(cs)
-	var body := MeshInstance3D.new()
+	_was_seated = seated
+	var cloth := _mat(Color(0.2, 0.19, 0.18))
+	_head_mat = _mat(Color(0.45, 0.4, 0.36))
+	_cs = CollisionShape3D.new()
+	_cap = CapsuleShape3D.new()
+	_cap.radius = 0.28
+	_cs.shape = _cap
+	add_child(_cs)
+	_body = MeshInstance3D.new()
 	var bm := CapsuleMesh.new()
 	bm.radius = 0.26
-	bm.height = h - 0.25
 	bm.radial_segments = 6
 	bm.rings = 2
-	body.mesh = bm
-	body.position.y = (h - 0.25) / 2.0
-	body.material_override = _mat(Color(0.2, 0.19, 0.18))
-	add_child(body)
-	var head := MeshInstance3D.new()
+	_body.mesh = bm
+	_body.material_override = cloth
+	add_child(_body)
+	_head = MeshInstance3D.new()
 	var sm := SphereMesh.new()
 	sm.radius = 0.14
 	sm.height = 0.3
 	sm.radial_segments = 6
 	sm.rings = 3
-	head.mesh = sm
-	head.position = Vector3(0, h - 0.05, 0)
-	_head_mat = _mat(Color(0.45, 0.4, 0.36))
-	head.material_override = _head_mat
-	add_child(head)
-	var nose := MeshInstance3D.new()
+	_head.mesh = sm
+	_head.material_override = _head_mat
+	add_child(_head)
+	_nose = MeshInstance3D.new()
 	var nb := BoxMesh.new()
 	nb.size = Vector3(0.05, 0.05, 0.08)
-	nose.mesh = nb
-	nose.position = Vector3(0, h - 0.05, -0.15)
-	nose.material_override = _head_mat
-	add_child(nose)
+	_nose.mesh = nb
+	_nose.material_override = _head_mat
+	add_child(_nose)
+	_arms = Node3D.new()
+	for side in [-1.0, 1.0]:
+		var arm := MeshInstance3D.new()
+		var am := BoxMesh.new()
+		am.size = Vector3(0.1, 0.1, 0.6)
+		arm.mesh = am
+		arm.material_override = cloth
+		arm.position = Vector3(side * 0.2, 0, -0.3)
+		_arms.add_child(arm)
+	_arms.visible = false
+	add_child(_arms)
+	_set_height(1.15 if seated else 1.75)
+
+func _set_height(h: float) -> void:
+	_h = h
+	_cap.height = h
+	_cs.position.y = h / 2.0
+	(_body.mesh as CapsuleMesh).height = h - 0.25
+	_body.position.y = (h - 0.25) / 2.0
+	_head.position.y = h - 0.05
+	_nose.position = Vector3(0, h - 0.05, -0.15)
+	_arms.position.y = h - 0.4
 
 func eye() -> Vector3:
-	return global_position + Vector3(0, (1.1 if seated and not hostile else 1.65), 0)
+	return global_position + Vector3(0, _h - 0.05, 0)
 
 func make_hostile(p: CharacterBody3D) -> void:
 	player = p
 	hostile = true
+	holding = false
 	seated = false
+	_set_height(1.75)
 	_last_seen = p.global_position
 	_lost_t = 0.0
 	_head_mat.albedo_color = Color(0.6, 0.2, 0.15)
 
+func start_holding() -> void:
+	hostile = false
+	holding = true
+	velocity = Vector3.ZERO
+	_arms.visible = true
+
 func calm_down() -> void:
 	hostile = false
+	holding = false
+	seated = _was_seated
+	_arms.visible = false
 	velocity = Vector3.ZERO
 	global_position = _home
 	rotation.y = _home_yaw
+	_set_height(1.15 if seated else 1.75)
 	_head_mat.albedo_color = Color(0.45, 0.4, 0.36)
 
 func can_see_player() -> bool:

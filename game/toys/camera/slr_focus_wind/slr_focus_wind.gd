@@ -12,15 +12,40 @@ const Guard := preload("res://toys/camera/_shared/guard.gd")
 const Sfx := preload("res://toys/camera/_shared/sfx.gd")
 
 # Presets change only how fiddly focusing and winding are.
+# Stav, 2026-12-08: "make it slower and a bit more difficult" -> all three are slower than v1
+# (v1 was 0.35 / 0.9 / 1.6 s winding, 0.25 / 0.10 / 0.05 focus steps), default is 2.
 const PRESETS := [
-	{"name": "1 · Quick hands", "focus_step": 0.25, "wind_time": 0.35},
-	{"name": "2 · Fiddly", "focus_step": 0.10, "wind_time": 0.9},
-	{"name": "3 · Very fiddly", "focus_step": 0.05, "wind_time": 1.6},
+	{"name": "1 · Slow", "focus_step": 0.08, "wind_time": 1.4},
+	{"name": "2 · Slower", "focus_step": 0.05, "wind_time": 2.0},
+	{"name": "3 · Hardest", "focus_step": 0.035, "wind_time": 2.8},
 ]
 const FILM := 12                 # placeholder count
 const VIEWFINDER_FOV := 46.0
 const FRAME_FRACTION := 0.8      # frame height as a share of the screen
-const RAISE_SPEED := 5.0
+const RAISE_SPEED := 3.2         # v1: 5.0
+const SHARP_NEAR := 0.87         # in focus between these multiples of the focus distance (v1: 0.8 .. 1.25)
+const SHARP_FAR := 1.15
+# Quick time event while winding (Stav: "press spacebar again to wind faster"):
+# a marked zone appears on the winding bar; let go of Space and press it again
+# while the bar is inside the zone, and the rest winds QTE_BOOST times faster.
+const QTE_WIDTH := 0.14
+const QTE_BOOST := 3.0
+const JAM_SLOW := 0.5            # a missed tap jams the film: the rest winds at half speed
+# Stav (2026-12-09): the green zone is always near the start, towards the middle, never at the end.
+const ZONE_MIN := 0.15
+const ZONE_MAX_END := 0.55       # the zone never reaches past this point of the bar
+# Erratic winding (all placeholder numbers). Fear = the "afraid" state (key 3), shared with the movement toy;
+# what makes the reporter afraid in the real game is still Stav's call.
+const ERRATIC_CALM := 0.9        # how far the wind speed swings around its average
+const ERRATIC_AFRAID := 1.6
+const QTE_WIDTH_AFRAID := 0.07   # the green zone shrinks when afraid
+const ZONE_DRIFT_AFRAID := 0.12  # and slides back and forth
+const HITCH_RATE_AFRAID := 1.3   # hitches per second where the lever catches
+# View shake per state, copied from the movement toy (movement/bar_states/bar_player.gd)
+# so both toys feel the same: tremor + random jolts, 4x worse through the viewfinder.
+const STATES := ["normal", "injured", "afraid"]
+const STATE_SHAKE := {"normal": 0.05, "injured": 0.15, "afraid": 0.85}
+const VIEWFINDER_SHAKE_MULT := 4.0
 const CAPTURE_SIZE := Vector2i(360, 240)
 
 var preset := 1
@@ -40,6 +65,23 @@ var raise_clock := 0.0           # seconds since the camera started coming up
 var last_cost := ""
 var last_result := ""
 var _wind_ticks := 0
+var qte_start := 0.25            # where the zone begins on the winding bar (0..1)
+var qte_state := ""              # "" waiting, "hit", "missed"
+var _space_was_down := false
+var winding := false             # the bar is filling on its own
+var state := "normal"            # normal / injured / afraid, keys 1-3 like the movement toy
+var fear := 0.0                  # 1 when afraid: harder winding
+var _shake_t := 0.0
+var _jolt := Vector2.ZERO
+var _next_jolt := 0.0
+var qte_base := 0.25
+var _wind_t := 0.0
+var _hitch := 0.0
+var _wind_noise := FastNoiseLite.new()
+
+
+func qte_w() -> float:
+	return lerpf(QTE_WIDTH, QTE_WIDTH_AFRAID, fear)
 
 var attrs := CameraAttributesPractical.new()
 var capture_vp: SubViewport
@@ -70,7 +112,7 @@ func _ready() -> void:
 	capture_cam.near = 0.05
 	capture_vp.add_child(capture_cam)
 	_build_ui()
-	_apply_preset(1)
+	_apply_preset(2)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -227,9 +269,11 @@ func _build_ui() -> void:
 		+ "Right mouse (hold): raise the camera\n" \
 		+ "Mouse wheel: turn the focus ring\n" \
 		+ "Left click: shoot\n" \
-		+ "Space (hold): wind the film on\n" \
+		+ "Space: start winding the film on\n" \
+		+ "   Space again in the green zone: faster (miss: it jams)\n" \
 		+ "Tab (hold): journal page with your photos\n" \
-		+ "1 / 2 / 3: how fiddly focus and winding are\n" \
+		+ "1 normal · 2 injured · 3 afraid (as in the movement toy)\n" \
+		+ "P: how fiddly focus and winding are (3 presets)\n" \
 		+ "WASD, mouse: move, look\n" \
 		+ "F1: hide this · Esc: toy box"
 	layer.add_child(help)
@@ -287,15 +331,36 @@ func _frame_rect() -> Rect2:
 func _draw_overlay() -> void:
 	var S := overlay.size
 	var font := overlay.get_theme_default_font()
-	# winding bar, visible whenever the film is not wound
+	if raise_t > 0.01:
+		_draw_viewfinder(S, font)
 	if not wound:
-		var bw := 260.0
-		var bp := Vector2(S.x * 0.5 - bw * 0.5, S.y - 60)
-		overlay.draw_rect(Rect2(bp, Vector2(bw, 10)), Color(1, 1, 1, 0.15))
-		overlay.draw_rect(Rect2(bp, Vector2(bw * wind_progress, 10)), Color(0.95, 0.85, 0.55))
-		overlay.draw_string(font, bp + Vector2(0, -8), "hold SPACE to wind", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, 0.7))
-	if raise_t <= 0.01:
-		return
+		_draw_wind_bar(S, font)
+
+
+## Winding bar with the quick time event zone, drawn over everything while the film isn't wound.
+func _draw_wind_bar(S: Vector2, font: Font) -> void:
+	var bw := 300.0
+	var bp := Vector2(S.x * 0.5 - bw * 0.5, S.y * 0.5 + 140)
+	overlay.draw_rect(Rect2(bp - Vector2(6, 30), Vector2(bw + 12, 46)), Color(0, 0, 0, 0.5))
+	overlay.draw_rect(Rect2(bp, Vector2(bw, 12)), Color(1, 1, 1, 0.15))
+	var zone_col := Color(0.5, 0.9, 0.5, 0.55)
+	if qte_state == "missed":
+		zone_col = Color(0.9, 0.3, 0.25, 0.4)
+	elif qte_state == "hit":
+		zone_col = Color(0.5, 1.0, 0.5, 0.9)
+	overlay.draw_rect(Rect2(bp + Vector2(bw * qte_start, -3), Vector2(bw * qte_w(), 18)), zone_col)
+	overlay.draw_rect(Rect2(bp, Vector2(bw * wind_progress, 12)), Color(0.95, 0.85, 0.55))
+	var msg := "press SPACE to wind"
+	if winding:
+		msg = "SPACE in the green = faster"
+	if qte_state == "hit":
+		msg = "faster!"
+	elif qte_state == "missed":
+		msg = "jammed: winding slower"
+	overlay.draw_string(font, bp + Vector2(0, -10), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 1, 1, 0.8))
+
+
+func _draw_viewfinder(S: Vector2, font: Font) -> void:
 	var a := raise_t
 	var r := _frame_rect()
 	var col := Color(0, 0, 0, a)
@@ -354,12 +419,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				U.back_to_menu(get_tree())
 			KEY_F1:
 				help.visible = not help.visible
-			KEY_1:
-				_apply_preset(1)
-			KEY_2:
-				_apply_preset(2)
-			KEY_3:
-				_apply_preset(3)
+			KEY_1, KEY_2, KEY_3:
+				# same keys and states as the movement toy (movement/bar_states)
+				state = STATES[event.physical_keycode - KEY_1]
+				fear = 1.0 if state == "afraid" else 0.0
+				_show_result(state.to_upper())
+			KEY_P:
+				_apply_preset(preset % PRESETS.size() + 1)
 	elif event is InputEventMouseButton and event.pressed:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -380,6 +446,24 @@ func _turn_focus(dir: int) -> void:
 	_sfx("tick", -14.0, 1.0 + randf() * 0.2)
 
 
+## Same tremor + jolt formula as the movement toy, so photos are hard to take when afraid.
+func _apply_shake(dt: float) -> void:
+	_shake_t += dt
+	var t := _shake_t
+	var shake: float = STATE_SHAKE[state]
+	var amp := shake * 0.012 * (1.0 + (VIEWFINDER_SHAKE_MULT - 1.0) * raise_t)
+	var tremor := Vector2(sin(t * 7.3) + 0.6 * sin(t * 13.1 + 1.0) + 0.3 * sin(t * 23.7),
+		sin(t * 6.1 + 2.0) + 0.6 * sin(t * 11.9) + 0.3 * sin(t * 19.3 + 0.5)) * amp
+	_next_jolt -= dt
+	if _next_jolt <= 0.0:
+		_next_jolt = randf_range(0.3, 1.2)
+		if randf() < shake:
+			_jolt += Vector2(randf_range(-1, 1), randf_range(-1, 1)) * amp * 3.0
+	_jolt = _jolt.lerp(Vector2.ZERO, 1.0 - exp(-6.0 * dt))
+	var s := tremor + _jolt
+	rig.extra_rot = Vector3(rad_to_deg(s.y), rad_to_deg(s.x), 0.0)
+
+
 func _process(dt: float) -> void:
 	var want := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 	if want and raise_t == 0.0:
@@ -388,6 +472,7 @@ func _process(dt: float) -> void:
 	if raise_t > 0.0:
 		raise_clock += dt
 	var e := raise_t * raise_t * (3.0 - 2.0 * raise_t)
+	_apply_shake(dt)
 	rig.fov_override = VIEWFINDER_FOV
 	rig.fov_blend = e
 	rig.sens_mult = lerpf(1.0, VIEWFINDER_FOV / rig.base_fov, e)
@@ -396,31 +481,67 @@ func _process(dt: float) -> void:
 	# live focus blur through the viewfinder
 	attrs.dof_blur_far_enabled = raise_t > 0.05
 	attrs.dof_blur_near_enabled = raise_t > 0.05
-	attrs.dof_blur_far_distance = focus_distance * 1.25
-	attrs.dof_blur_far_transition = maxf(0.5, focus_distance * 0.4)
-	attrs.dof_blur_near_distance = maxf(0.1, focus_distance * 0.8)
-	attrs.dof_blur_near_transition = maxf(0.2, focus_distance * 0.3)
-	attrs.dof_blur_amount = 0.16 * e
+	attrs.dof_blur_far_distance = focus_distance * SHARP_FAR
+	attrs.dof_blur_far_transition = maxf(0.4, focus_distance * 0.3)
+	attrs.dof_blur_near_distance = maxf(0.1, focus_distance * SHARP_NEAR)
+	attrs.dof_blur_near_transition = maxf(0.15, focus_distance * 0.2)
+	attrs.dof_blur_amount = 0.2 * e
 	rig.camera.attributes = attrs
 
-	# winding: hold Space; progress stays if you let go
-	if not wound and Input.is_physical_key_pressed(KEY_SPACE):
+	# winding, like Gears of War's active reload (Stav, 2026-12-08):
+	# tap Space once and the bar fills on its own; tap again inside the green zone to
+	# finish faster; tap outside it and the film jams, so the rest winds slower.
+	var space_down := Input.is_physical_key_pressed(KEY_SPACE)
+	var tapped := space_down and not _space_was_down
+	_space_was_down = space_down
+	# Stav: "make it more erratic ... difficult under duress, also when afraid it should be even harder".
+	# The bar surges and stalls unevenly; afraid = rougher, with hitches, a narrower zone that drifts.
+	if not wound and winding and qte_state == "":
+		qte_start = clampf(qte_base + sin(_wind_t * 3.1) * ZONE_DRIFT_AFRAID * fear, ZONE_MIN, ZONE_MAX_END - qte_w())
+	if not wound and tapped:
+		if not winding:
+			winding = true
+			_wind_t = 0.0
+			_sfx("tick", -8.0, 0.8)
+		elif qte_state == "":
+			var in_zone := wind_progress >= qte_start and wind_progress <= qte_start + qte_w()
+			qte_state = "hit" if in_zone else "missed"
+			_sfx("tick", -4.0, 1.6 if in_zone else 0.5)
+	if not wound and winding:
+		_wind_t += dt
 		var wt: float = PRESETS[preset - 1]["wind_time"]
-		wind_progress = minf(1.0, wind_progress + dt / wt)
+		if qte_state == "hit":
+			wt /= QTE_BOOST
+		elif qte_state == "missed":
+			wt /= JAM_SLOW
+		# erratic speed: smooth noise surges and stalls
+		var amp := lerpf(ERRATIC_CALM, ERRATIC_AFRAID, fear)
+		var freq := lerpf(2.5, 5.0, fear)
+		var n := clampf(_wind_noise.get_noise_1d(_wind_t * freq) * 2.0, -1.0, 1.0)
+		var mult := maxf(0.25, 1.0 + n * amp)   # never fully stops except in a hitch
+		# afraid: sudden hitches where the lever catches
+		if _hitch > 0.0:
+			_hitch -= dt
+			mult = 0.0
+		elif fear > 0.0 and randf() < HITCH_RATE_AFRAID * fear * dt:
+			_hitch = randf_range(0.15, 0.4)
+			_sfx("dry", -12.0, 0.7)
+		wind_progress = minf(1.0, wind_progress + dt / wt * mult)
 		var ticks := int(wind_progress * 4.0)
 		if ticks > _wind_ticks:
 			_wind_ticks = ticks
 			_sfx("tick", -10.0, 0.7)
 		if wind_progress >= 1.0:
 			wound = true
+			winding = false
 			_sfx("advance", -8.0)
 
 	journal.visible = Input.is_physical_key_pressed(KEY_TAB)
 	status.visible = raise_t < 0.1          # the viewfinder strip shows film and winding instead
 	help.modulate.a = 1.0 - raise_t
-	status.text = "%s   ·   film left %d   ·   %s\n%s" % [
-		PRESETS[preset - 1]["name"], film_left,
-		"wound" if wound else "NOT WOUND (hold Space)", last_cost]
+	status.text = "%s%s   ·   film left %d   ·   %s\n%s" % [
+		PRESETS[preset - 1]["name"], "   ·   " + state.to_upper(), film_left,
+		"wound" if wound else ("winding..." if winding else "NOT WOUND (press Space)"), last_cost]
 	overlay.queue_redraw()
 
 
@@ -442,6 +563,12 @@ func _shoot() -> void:
 	wound = false
 	wind_progress = 0.0
 	_wind_ticks = 0
+	qte_state = ""
+	winding = false
+	qte_base = randf_range(ZONE_MIN, ZONE_MAX_END - QTE_WIDTH)
+	qte_start = qte_base
+	_hitch = 0.0
+	_wind_noise.seed = randi()
 	capture_cam.global_transform = rig.camera.global_transform
 	var fv := deg_to_rad(rig.camera.fov)
 	capture_cam.fov = rad_to_deg(2.0 * atan(FRAME_FRACTION * tan(fv * 0.5)))
@@ -525,6 +652,6 @@ func _judge() -> Array:
 		if hidden:
 			continue
 		var d := cam_pos.distance_to(center)
-		var sharp := d >= focus_distance * 0.8 and d <= focus_distance * 1.25
+		var sharp := d >= focus_distance * SHARP_NEAR and d <= focus_distance * SHARP_FAR
 		out.append({"label": s.get_meta("label"), "forbidden": s.get_meta("forbidden"), "in_frame": int(round(in_frame * 100.0)), "sharp": sharp})
 	return out

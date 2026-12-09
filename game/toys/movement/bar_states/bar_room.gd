@@ -87,12 +87,20 @@ func patron(pos: Vector3, yaw_deg: float, seated: bool, label: String, can_turn_
 	p.rotation_degrees.y = yaw_deg
 	p.set_meta("interact", "talk")
 	p.set_meta("label", label)
+	p.set_meta("voice_pitch", 0.8 + 0.1 * get_tree_patron_count())
 	p.set("seated", seated)
 	if can_turn_violent:
 		p.add_to_group("bar_violent")
 	p.add_to_group("bar_patron")
 	add_child(p)
 	return p
+
+func get_tree_patron_count() -> int:
+	var n := 0
+	for c in get_children():
+		if c.has_meta("voice_pitch"):
+			n += 1
+	return n
 
 func omni(pos: Vector3, energy: float, range_: float) -> OmniLight3D:
 	var l := OmniLight3D.new()

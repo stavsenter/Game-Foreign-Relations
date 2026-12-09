@@ -7,6 +7,9 @@ extends "res://toys/style/_shared/mood_rig.gd"
 ## "blips" = short pitched beeps per letter, "murmur" = vowel-shaped syllables,
 ## "loudspeaker" = murmur pushed through a cheap, clipped, band-limited speaker.
 @export var voice := "blips"
+## Letters revealed per second, and whether every letter makes a sound (else every second one).
+@export var chars_per_sec := 30.0
+@export var every_letter := false
 
 const RATE := 22050
 ## Placeholder lines only. They test timing and readability; they are not game text.
@@ -24,6 +27,7 @@ var line := ""
 var shown := 0.0
 var line_idx := 0
 var last_char := 0
+var last_line := ""
 var rng2 := RandomNumberGenerator.new()
 
 
@@ -63,6 +67,7 @@ func _update_hud() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
 		line = LINES[line_idx % LINES.size()]
+		last_line = line
 		line_idx += 1
 		shown = 0.0
 		last_char = 0
@@ -74,19 +79,24 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if line == "":
 		return
-	shown = minf(shown + delta * 30.0, line.length() + 45.0)
+	shown = minf(shown + delta * chars_per_sec, line.length() + 1.5 * chars_per_sec)
 	var n := mini(int(shown), line.length())
 	while last_char < n:
 		var ch := line[last_char]
 		last_char += 1
 		if ch.strip_edges() == "" or ch in ".,[]?!":
 			continue
-		if voice == "blips" or last_char % 2 == 0:
+		if voice == "blips" or every_letter or last_char % 2 == 0:
 			_say(ch)
 	sub_label.text = line.substr(0, n)
-	if shown >= line.length() + 45.0:
+	if shown >= line.length() + 1.5 * chars_per_sec:
 		line = ""
 		sub_label.text = ""
+		_line_finished()
+
+
+func _line_finished() -> void:
+	pass
 
 
 func _say(ch: String) -> void:

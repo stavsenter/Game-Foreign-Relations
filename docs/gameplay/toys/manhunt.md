@@ -23,11 +23,11 @@ What the player sees and hears as the manhunt starts and closes in; who hunts hi
 
 | # | Toy | Built from | What it tries |
 |---|---|---|---|
-| A | `a_deadline_text` | 1, 2, 3, 4, 6, 7 | The run as travel and decisions on a journal page. Each action costs time. Placeholder choices push "declared missing" later or sooner. You only learn it's coming from placeholder signs in the world. Once declared missing, planes start leaving and a chaser can catch you ➜ the last-chance page. Toy switches: how many signs (none / sparse / dense), reveal the hidden deadline. |
-| B | `b_hide_spots` | 3, 4, 5 | 3D gray-box streets after you're declared missing. Hunters patrol, chase on sight and search where they last saw you. People who see you point and call out (hunters come to look). A follower tails you and reports you. Broadcasts count planes leaving. **Hiding = marked hiding spots** (E); you're found only if a hunter saw you go in. Caught ➜ last-chance page. |
-| C | `c_break_sight` | 3, 4, 5 | Same as B, but **no hiding spots**: hiding means getting out of view and staying unseen until the hunters give up. |
+| B | `b_hide_spots` | 3, 4, 5 |  3D gray-box streets after you're declared missing. Hunters patrol, chase on sight and search where they last saw you. People who see you point and call out. A follower tails you and reports you. Broadcasts count planes leaving. Round 2: **varied hiding**. Recesses (HIDE) hide you; doors (DOOR ?) open into **someone's house** that **helps** (they hide you, the street goes quiet) or **harms** (they give you away), or into a **dangerous person's house** ➜ the cat-and-mouse game from D. Door outcomes are placeholders shown on a journal page, and which door hides what is random per run (placeholder). Crouch behind cars and bins too. |
+| C | `c_break_sight` | 3, 4, 5 | Same streets, but **no hiding spots**: hiding means getting out of view and staying unseen until the hunters give up. Round 2: **crouch (C) behind cars and trash bins**; hunters aim at your head, so low cover hides you when crouched. |
+| D | `d_trapped_house` | Round 2 feedback | The **dangerous house** on its own: the door locks behind you, a slasher lives here, and you have to find the way out (placeholder: it moves between runs). Closets to hide in (E), furniture to crouch behind, and (placeholder, not Stav's idea yet) the slasher **hears you run**. Caught ➜ last-chance page. |
 
-Shared in both 3D toys: **N** toggles day/night (night: darker, shorter sight, hunters carry torches), **1-3** pick slow / medium / fast hunters (tuning only), **R** restarts. The last-chance page has three placeholder choices covering the outcomes Stav named: get away, arrested and sent to the labor camp, killed.
+Shared in all 3D toys: **noise** (running is heard about 14 m away, walking 6 m, crouching 2 m; placeholder numbers; a hunter who hears you turns and searches there), **no hiding in view** (a door or hiding spot refuses while a hunter can see you, and mid-chase crouching behind cover doesn't count until you break his sight), **N** toggles day/night (night: darker, shorter sight, hunters carry torches), **1-3** pick slow / medium / fast hunters (tuning only), **R** restarts. The last-chance page has three placeholder choices covering the outcomes Stav named: get away, arrested and sent to the labor camp, killed.
 
 ### How to run
 
@@ -43,7 +43,10 @@ Keys are read as physical keys, so WASD works on any keyboard layout.
 
 | Date | Toy | Stav's notes |
 |---|---|---|
-| | | |
+| 2026-12-08 | A deadline text | "The deadline text should not exist, the clues should be in the text itself." Stav will go over all the text and write it so you can infer what happened behind the scenes. Toy archived to `game/toys/_archive/manhunt/`. |
+| 2026-12-08 | B hide spots | Good, but should be varied: doorways might open into someone's house, beneficial or harmful. A dangerous person's house ➜ its own cat-and-mouse game, like being trapped in a house with a slasher. Built in round 2 (B + new D). |
+| 2026-12-08 | C break sight | Fine; add crouching behind stuff like cars and trash bins. Built in round 2. |
+| 2026-12-08 | All | Add noise: running draws attention, crouching does less. You can't hide right in front of a hunter, you have to break line of sight first. Built in round 3 (all three toys). |
 
 ## Verdict
 

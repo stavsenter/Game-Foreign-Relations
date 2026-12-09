@@ -45,8 +45,43 @@ Open `game/` in Godot 4.7, open `res://toys/toy_menu.tscn`, press **F6**, pick `
 
 | Date | Toy | Stav's notes |
 |---|---|---|
-| | | |
+| 2026-12-08 | `slr_focus_wind` | "I like the slr focus wind system but make it slower and a bit more difficult, maybe add a quick time event that you can press spacebar again to wind faster" |
+
+| 2026-12-08 | `slr_focus_wind` | "when pressing space the bar should fill on its own ... think of reloading mechanic from gears of war" |
+
+| 2026-12-08 | `slr_focus_wind` | "better but make it more erratic, I want it to be difficult under duress, also when afraid it should be even harder" |
+
+| 2026-12-09 | `slr_focus_wind` | "sometimes the green bar is like in the end ... make sure its always near the start towards the middle" |
+
+### Changes from that feedback (2026-12-08)
+
+- **Slower:** winding now takes 1.4 / 2.0 / 2.8 s for presets 1-3 (was 0.35 / 0.9 / 1.6). Raising the camera is slower (speed 3.2, was 5.0). Default preset is 2.
+- **Harder:** focus ring steps are smaller (0.08 / 0.05 / 0.035, was 0.25 / 0.10 / 0.05), and the in-focus band is narrower (0.87x to 1.15x the focus distance, was 0.8x to 1.25x).
+- **Quick time event:** a green zone appears at a random spot on the winding bar. Let go of Space and tap it again while the bar is in the zone, and the rest winds 3x faster. Tapping outside the zone uses up the chance for that frame. Measured on preset 2: about 2.0 s plain, about 1.3 s with the quick time event hit.
+
+All numbers are still placeholders. `slr_uses` gets the same changes because it extends this toy.
+
+### Winding like an active reload (2026-12-08)
+
+Stav: "when pressing space the bar should fill on its own, right now I need to hold space and then let go and then press space again, think of reloading mechanic from gears of war".
+
+- **One tap of Space** starts winding; the bar fills on its own (1.4 / 2.0 / 2.8 s by preset).
+- **Tap again inside the green zone:** the rest winds 3x faster.
+- **Tap outside it:** the film jams, as in Gears of War's active reload; the rest winds at half speed.
+- Measured on preset 2: about 2.0 s if you don't tap again, about 1.3 to 1.7 s with a hit (depends where the zone is), about 3.7 s with an early miss.
+
+### Erratic, harder when afraid (2026-12-08)
+
+Stav: "better but make it more erratic, I want it to be difficult under duress, also when afraid it should be even harder".
+
+- **Erratic:** the bar no longer fills at a steady speed; it surges and slows unevenly (never below a quarter of normal speed), so the moment it reaches the green zone is hard to predict.
+- **Afraid** (key **3**; keys 1-3 are the same normal / injured / afraid states as the movement toy `movement/bar_states`, and the presets moved to **P**). Afraid also gets the movement toy's view shake (about 10° through the viewfinder). What makes the reporter afraid in the real game is Stav's call. When afraid: the swings are bigger and faster, the lever **catches** for 0.15-0.4 s at random (about 1.3 times a second), the green zone is **half as wide** and **slides back and forth**.
+- Measured with instant reactions on preset 2: calm 1.1-1.7 s, afraid 1.2-4.7 s. A human will miss far more than the test did.
 
 ## Verdict
 
-_Not decided yet._ Once decided, summarize in `docs/gdd/07_systems.md` and the GDD decision log.
+**Keep the SLR focus-and-wind system** (Stav, 2026-12-08), slower and a bit harder, with the winding quick time event. Final numbers not decided yet. Once decided, summarize in `docs/gdd/07_systems.md` and the GDD decision log.
+
+### Green zone placement (2026-12-09)
+
+Stav: "sometimes the green bar is like in the end, that doesnt make sense, make sure its always near the start towards the middle". The zone now always sits between 15% and 55% of the bar, also while it slides when afraid.

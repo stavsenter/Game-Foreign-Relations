@@ -2,7 +2,14 @@
 ## The decision screen is a journal page with an authored photo attached (Stav). Everything written here is a PLACEHOLDER.
 extends CanvasLayer
 
-signal chosen(outcome: String)  # "escape", "labor", "killed"
+signal chosen(outcome: String)  # default: "escape", "labor", "killed"
+
+## Optional: set before add_child() to reuse the page for other moments (all placeholder text).
+var title := "CAUGHT · LAST CHANCE"
+var text := "[Placeholder text. What happens here, and what the choices are, is Stav's to write.]"
+var options: Array = [["[Placeholder choice that gets you away]", "escape"],
+		["[Placeholder choice: arrested, sent to the labor camp]", "labor"],
+		["[Placeholder choice: killed]", "killed"]]
 
 const PAPER := Color(0.84, 0.81, 0.72)
 const INK := Color(0.12, 0.11, 0.1)
@@ -50,13 +57,12 @@ func _ready() -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 14)
 	h.add_child(v)
-	v.add_child(_l("CAUGHT · LAST CHANCE", 24, RED))
-	v.add_child(_l("[Placeholder text. What happens here, and what the choices are, is Stav's to write.]", 17, INK))
-	for c in [["1. [Placeholder choice that gets you away]", "escape"],
-			["2. [Placeholder choice: arrested, sent to the labor camp]", "labor"],
-			["3. [Placeholder choice: killed]", "killed"]]:
+	v.add_child(_l(title, 24, RED))
+	v.add_child(_l(text, 17, INK))
+	for i in options.size():
+		var c: Array = options[i]
 		var b := Button.new()
-		b.text = c[0]
+		b.text = "%d. %s" % [i + 1, c[0]]
 		b.flat = true
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size", 18)
@@ -76,7 +82,7 @@ func _l(t: String, s: int, c: Color) -> Label:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
-		match e.physical_keycode:
-			KEY_1: chosen.emit("escape")
-			KEY_2: chosen.emit("labor")
-			KEY_3: chosen.emit("killed")
+		var i: int = e.physical_keycode - KEY_1
+		if i >= 0 and i < options.size():
+			get_viewport().set_input_as_handled()
+			chosen.emit(options[i][1])

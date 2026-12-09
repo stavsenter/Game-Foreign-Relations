@@ -1,1 +1,1 @@
-3D manhunt, hiding = marked hiding spots (E). Declared missing, hunters search the streets, people point you out, a follower tails you, broadcasts count the planes leaving. Caught ➜ last-chance journal page. Gray box, placeholder text.
+3D manhunt, varied hiding. Recesses to hide in (HIDE) and doors (DOOR ?): a door may open into someone's house that helps or harms you, or into a dangerous person's house where you're trapped with a slasher. Crouch (C) behind cars and bins. Caught ➜ last-chance page. Gray box, placeholder text.

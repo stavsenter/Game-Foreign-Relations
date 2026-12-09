@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://toys/babble/_shared/letters_rig.gd" id="1_rig"]
+
+[node name="letters_ungarble" type="Node"]
+script = ExtResource("1_rig")
+title = "Babble: letter murmur that ungarbles"

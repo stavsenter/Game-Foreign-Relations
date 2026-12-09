@@ -11,6 +11,7 @@
 - **Places Stav named:** tour landmarks, eerily empty streets, run-down bars, the labor camp inside and out, government buildings, the airport, locals' living spaces, cult bases.
 - **Decision screens** are a journal page with an authored photo attached.
 - **No voice acting.** Speech is shown as text over the 3D scene, and people talk in **babble sounds** (garbled vocal blips).
+- **Babble = murmuring that reads out the letters** quickly (like Animal Crossing), so once you know what someone says you can hear the letters. **Starts weirder**, **slowly ungarbles**, and **each NPC can have its own pitch**. It ungarbles **through words learned in the journal**: only words the player has figured out become clear. The murmur is **gentle by default and only becomes aggressive in danger** (like the Heilwald Loophole doctor's "where are you going" turning distorted and terrifying). Danger should sound **menacing without being ear-piercing**.
 - **The reporter's hands are visible** in first person when holding or using things.
 - **Sound is a mix of** loudspeaker propaganda, oppressive quiet and distorted music (details developed with Stav).
 

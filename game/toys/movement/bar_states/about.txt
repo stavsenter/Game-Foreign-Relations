@@ -1,1 +1,1 @@
-Gray-box bar from Stav's answers: movement feel per state (1 normal, 2 injured, 3 afraid, 4 hunted; F2 to tune), talk, order a drink, inspect clues, run, hide, hands visible, a patron who turns violent (P). All placeholders.
+Gray-box bar from Stav's answers: movement feel per state (1 normal, 2 injured, 3 afraid; fear shakes hard, worst through the camera; F2 to tune), Fallout 3-style talk with babble, order a drink, inspect clues, run, hide, hands visible, a violent patron (P) who holds you up while you choose. All placeholders.

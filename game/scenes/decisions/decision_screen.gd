@@ -1,6 +1,7 @@
-## RUN SKELETON: the text decision screen. A journal page with an attached photo
+## RUN: the text decision screen. A journal page with an attached photo
 ## (Stav: authored photos; here a noise placeholder) and the choices.
-## Flow and text come from res://data/events/run_skeleton.json.
+## Flow and text come from res://data/events/run_skeleton.json. Leads into the bar (3D), and during the
+## manhunt a risky trip can cut into the 3D manhunt streets.
 extends Control
 
 const PAGE := preload("res://toys/journal/_shared/page_ui.gd")
@@ -11,7 +12,7 @@ var _text_box: VBoxContainer
 var _choices: VBoxContainer
 var _header: Label
 var _debug: Label
-var _journal: JournalOverlay
+var _journal: JournalBoard
 var _visible_choices: Array = []
 
 
@@ -53,7 +54,7 @@ func _ready() -> void:
 	add_child(_debug)
 
 	Mood.attach(self)
-	_journal = JournalOverlay.attach(self)
+	_journal = JournalBoard.attach(self)
 	show_node(RunState.node)
 
 
@@ -72,7 +73,10 @@ func show_node(id: String) -> void:
 		c.queue_free()
 	if RunState.just_declared:
 		RunState.just_declared = false
-		_text_box.add_child(PAGE.label("[PLACEHOLDER BROADCAST] You have been declared missing.", 20, PAGE.LEAD))
+		var why := " (the notebook was sold to the regime)" if RunState.notebook_sold else ""
+		_text_box.add_child(PAGE.label("[PLACEHOLDER BROADCAST] You have been declared missing." + why, 20, PAGE.LEAD))
+	if RunState.notebook_lost() and not RunState.notebook_sold:
+		_text_box.add_child(PAGE.label("[PLACEHOLDER] Your notebook is gone. (Sold in %d min unless you get it back.)" % RunState.sold_in(), 16, PAGE.LEAD))
 	var body := PAGE.label(str(n.text), 22)
 	_text_box.add_child(body)
 	PAGE.write_in(body, 90.0)
@@ -113,6 +117,14 @@ func _choice_visible(c: Dictionary) -> bool:
 		return false
 	if c.get("no_flights", false) and RunState.flights_left() > 0:
 		return false
+	if c.get("needs_manhunt", false) and not RunState.manhunt():
+		return false
+	if c.get("hide_in_manhunt", false) and RunState.manhunt():
+		return false
+	if c.get("lose_notebook", false) and RunState.notebook_lost():
+		return false
+	if c.get("recover_notebook", false) and (not RunState.notebook_lost() or RunState.notebook_sold):
+		return false
 	return true
 
 
@@ -124,30 +136,55 @@ func _choose(c: Dictionary) -> void:
 		RunState.learn(k)
 	if c.has("set_flag"):
 		RunState.flags[c.set_flag] = true
+	if c.get("lose_notebook", false):
+		RunState.lose_notebook()
+	if c.get("recover_notebook", false):
+		RunState.recover_notebook()
+	if c.get("declare_now", false):
+		RunState.declare_missing_now()
+	if c.get("night_only", false) and not RunState.is_night():
+		show_node(str(c.get("day_to", RunState.node)))
+		return
 	if c.get("scene", "") == "bar":
 		RunState.node = "hub_a"   # where the bar's door leads back to
 		get_tree().change_scene_to_file("res://scenes/locations/bar.tscn")
 		return
 	var to: String = c.get("to", RunState.node)
+	if c.get("scene", "") == "manhunt":
+		_to_street(to)
+		return
 	if c.has("roll") and randf() >= float(c.roll):
 		to = c.fail_to
 	if c.get("risk", false):
 		var r := RunState.roll_risk()
+		if r == "@street":
+			_to_street(to)
+			return
 		if r != "":
 			to = r
 	show_node(to)
 
 
+## During the manhunt a risky trip can turn into the 3D streets (the manhunt toy). Getting through
+## leads on to where you were going; being caught gives the last chance.
+func _to_street(to: String) -> void:
+	RunState.street_to = to
+	RunState.node = to
+	get_tree().change_scene_to_file("res://scenes/locations/manhunt_street.tscn")
+
+
 func _refresh_header() -> void:
-	_header.text = "RUN %d    %s" % [RunState.run, RunState.clock_text()]
-	_debug.text = "DEBUG (not in the game, F3 hides): node %s · deadline %s%s · planes left %d · gray clothes %s · knowledge %d · language clarity %d%%" % [
+	_header.text = "RUN %d    %s  %s" % [RunState.run, RunState.clock_text(), "night" if RunState.is_night() else "day"]
+	_debug.text = "DEBUG (not in the game, F3 hides): node %s · deadline %s%s · planes left %d · gray clothes %s · notebook %s · knowledge %d · photos %d · learned words %s" % [
 		RunState.node,
 		"%02d:%02d" % [((RunState.START_CLOCK + RunState.deadline) / 60) % 24, (RunState.START_CLOCK + RunState.deadline) % 60],
 		"  MANHUNT ON" if RunState.manhunt() else "",
 		RunState.flights_left(),
 		"yes" if RunState.flags.has("gray_clothes") else "no",
+		"sold" if RunState.notebook_sold else ("lost" if RunState.notebook_lost() else "kept"),
 		RunState.knowledge.size(),
-		int(RunState.clarity() * 100)]
+		RunState.photos.size(),
+		", ".join(RunState.known_words().keys())]
 
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -156,6 +193,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	var k: int = e.physical_keycode
 	if k == KEY_TAB or k == KEY_J:
 		_journal.toggle()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif k == KEY_F3:
 		_debug.visible = not _debug.visible
 	elif k == KEY_ESCAPE:

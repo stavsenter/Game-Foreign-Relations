@@ -2,16 +2,22 @@
   "_note": "RUN SKELETON. Gray-box placeholder flow only. Every [PLACEHOLDER] / [NOT DESIGNED YET] line is a stand-in for content Stav has not written yet. Only facts Stav decided appear as real text (the crash, the cult, run alone / wait, guest clothing rule, declared missing, manhunt, airport clearing). Numbers (minutes, chances) are tuning placeholders.",
 
   "knowledge": {
-    "k_crash":        "The cult flipped the car on the way to the airport. (Stav's decision; reporter's voice not written yet.)",
-    "k_bar":          "[PLACE] TRAVEL NODE A leads to the BAR.",
-    "k_airport_route":"[KNOWLEDGE STUB] A way to the AIRPORT (learned from PATRON 1 in the BAR).",
-    "k_rule_clothes": "[RULE, Stav] Guest clothing is only for guests. Caught in it after the crash: hard labor.",
-    "k_missing":      "[RULE, Stav] After a while you are declared missing. Then the manhunt starts and the airport starts clearing of planes.",
-    "k_flights":      "[KNOWLEDGE STUB] Planes stop leaving once the manhunt is on.",
-    "k_end_death":    "[ENDING SEEN] Death.",
-    "k_end_labor":    "[ENDING SEEN] Labor camp.",
-    "k_end_airport":  "[ENDING SEEN] Exit: airport."
+    "_note": "section = column on the string board (placeholder sorting). words = words this knowledge teaches; only learned words are heard and shown clear in speech (Stav's babble verdict). Which entry teaches which word is a placeholder.",
+    "k_crash":        { "section": "People", "text": "The cult flipped the car on the way to the airport. (Stav's decision; reporter's voice not written yet.)", "mark": "saw" },
+    "k_bar":          { "section": "Places", "text": "[PLACE] TRAVEL NODE A leads to the BAR. It only lets you in at night (Stav's rule)." },
+    "k_airport_route":{ "section": "Routes", "text": "[KNOWLEDGE STUB] A way to the AIRPORT (learned from PATRON 1 in the BAR).", "words": ["airport"] },
+    "k_rule_clothes": { "section": "Rules", "text": "[RULE, Stav] Guest clothing is only for guests. Caught in it after the crash: hard labor." },
+    "k_missing":      { "section": "Rules", "text": "[RULE, Stav] After a while you are declared missing. Then the manhunt starts and the airport starts clearing of planes." },
+    "k_flights":      { "section": "Routes", "text": "[KNOWLEDGE STUB] Once the manhunt has gone on long enough, there are no planes left." },
+    "k_end_death":    { "section": "Endings", "text": "[ENDING SEEN] Death." },
+    "k_end_labor":    { "section": "Endings", "text": "[ENDING SEEN] Labor camp." },
+    "k_end_airport":  { "section": "Endings", "text": "[ENDING SEEN] Exit: airport." },
+    "k_test_string":  { "section": "Rules", "text": "[TEST FACT] Unlocked by drawing a string between the crash and the guest clothing rule. Only here to show that strings are checked; which strings are correct is Stav's call.", "unlocked": true }
   },
+
+  "connections": [
+    { "_note": "TEST ONLY: one correct string so the check can be seen working.", "a": "k_crash", "b": "k_rule_clothes", "unlocks": "k_test_string" }
+  ],
 
   "nodes": {
     "crash": {
@@ -36,11 +42,22 @@
       "photo": 21,
       "text": "[PLACEHOLDER TRAVEL NODE A]",
       "choices": [
-        { "label": "Go to the BAR (3D scene)", "scene": "bar", "minutes": 20, "learn": ["k_bar"] },
+        { "label": "Go to the BAR (3D scene)", "scene": "bar", "minutes": 20, "learn": ["k_bar"], "night_only": true, "day_to": "bar_closed" },
         { "label": "[PLACEHOLDER] Get gray clothing", "to": "hub_a", "minutes": 30, "set_flag": "gray_clothes", "hide_if_flag": "gray_clothes" },
         { "label": "Walk on to TRAVEL NODE B", "to": "hub_b", "minutes": 30, "risk": true },
         { "label": "Wait (1 hour passes)", "to": "hub_a", "minutes": 60 },
-        { "label": "Go to the AIRPORT", "to": "airport", "minutes": 40, "risk": true, "needs": "k_airport_route" }
+        { "label": "Go to the AIRPORT", "to": "airport", "minutes": 40, "risk": true, "needs": "k_airport_route" },
+        { "label": "(test) Walk the streets during the manhunt (3D manhunt toy)", "to": "hub_a", "minutes": 0, "scene": "manhunt", "needs_manhunt": true },
+        { "label": "(test) Be declared missing now (starts the manhunt)", "to": "hub_a", "minutes": 0, "declare_now": true, "hide_in_manhunt": true },
+        { "label": "(test) Wait until night (3 hours)", "to": "hub_a", "minutes": 180 }
+      ]
+    },
+    "bar_closed": {
+      "photo": 23,
+      "learn": ["k_bar"],
+      "text": "[PLACEHOLDER] The bar won't let you in during the day. (Stav's rule: the bar can only be entered at night. What the page says is not written yet.)",
+      "choices": [
+        { "label": "Walk back to TRAVEL NODE A", "to": "hub_a", "minutes": 20 }
       ]
     },
     "hub_b": {
@@ -49,6 +66,8 @@
       "choices": [
         { "label": "[PLACEHOLDER] A choice that brings the deadline 1 hour closer", "to": "hub_b", "minutes": 15, "deadline_shift": -60 },
         { "label": "[PLACEHOLDER] A choice that pushes the deadline 1 hour away", "to": "hub_b", "minutes": 15, "deadline_shift": 60 },
+        { "label": "(test) The notebook gets lost in this text scene", "to": "hub_b", "minutes": 5, "lose_notebook": true },
+        { "label": "(test) Get the notebook back", "to": "hub_b", "minutes": 20, "recover_notebook": true },
         { "label": "Walk back to TRAVEL NODE A", "to": "hub_a", "minutes": 30, "risk": true }
       ]
     },
@@ -91,14 +110,15 @@
   },
 
   "bar": {
-    "_note": "Speech lines are placeholders. They are shown scrambled and clear up as the journal grows (Stav: gibberish clears through knowledge).",
+    "_note": "Speech lines are placeholders. Spoken as the letters murmur (Stav's babble pick): only words the journal has learned are heard and shown clear; pitch per speaker; darker in danger (the manhunt). spot = which stand-in of the bar blockout they are (placeholder). violent_test = the movement toy's violent patron, set off by a test choice until Stav says what sets him off.",
     "talk_minutes": 5,
     "drink_minutes": 10,
     "patrons": [
-      { "name": "PATRON 1", "line": "PLACEHOLDER LINE. THIS ONE TEACHES THE AIRPORT KNOWLEDGE STUB.", "learn": "k_airport_route" },
-      { "name": "PATRON 2", "line": "PLACEHOLDER LINE NUMBER TWO." },
-      { "name": "PATRON 3", "line": "PLACEHOLDER LINE NUMBER THREE." }
+      { "name": "PATRON 1", "spot": "main_2", "pitch": 0.78, "line": "PLACEHOLDER LINE. THIS ONE TEACHES THE AIRPORT KNOWLEDGE STUB.", "learn": "k_airport_route" },
+      { "name": "PATRON 2", "spot": "main_1", "pitch": 1.0, "line": "PLACEHOLDER LINE NUMBER TWO.", "violent_test": true },
+      { "name": "PATRON 3", "spot": "kid_0", "pitch": 1.32, "line": "PLACEHOLDER LINE NUMBER THREE." }
     ],
+    "bartender_pitch": 0.9,
     "bartender_line": "PLACEHOLDER: ORDER A DRINK."
   }
 }

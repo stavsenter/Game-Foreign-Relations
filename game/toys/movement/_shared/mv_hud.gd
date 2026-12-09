@@ -13,6 +13,7 @@ var _tint: ColorRect
 var _bars := {}
 var _bar_box: VBoxContainer
 var _msg_time := 0.0
+var suppress_hint := false
 
 func _ready() -> void:
 	layer = 10
@@ -93,7 +94,7 @@ func _ready() -> void:
 	add_child(_capture_hint)
 
 func _process(delta: float) -> void:
-	_capture_hint.visible = Input.mouse_mode != Input.MOUSE_MODE_CAPTURED
+	_capture_hint.visible = Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not suppress_hint
 	if _msg_time > 0.0:
 		_msg_time -= delta
 		_msg.modulate.a = clamp(_msg_time, 0.0, 1.0)

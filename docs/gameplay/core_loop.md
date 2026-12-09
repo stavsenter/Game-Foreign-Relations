@@ -22,8 +22,10 @@ Runs are short and brutal. Early runs die in minutes.
 
 - Time passes per action.
 - Day and night change the world: curfew, different dangers.
+- Some places depend on the time of day: **the bar can only be entered at night, never during the day** (Stav, 2026-12-08, visuals thread).
 - A deadline looms: being **declared missing**. It gets shorter or longer depending on the player's choices.
 - Once the reporter is declared missing, a **manhunt** starts and the **airport starts clearing of airplanes**.
+- **No separate deadline display or deadline signs** (Stav, after playing the toys): the clues are **in the text itself**. Stav will go over **all the text** and write it so the player can **infer what happened behind the scenes**.
 
 ## 5. Danger
 
@@ -36,6 +38,8 @@ What happens depends on the rule. Waiting on the rules brainstorm in the story t
 ## 7. Physical danger in 3D
 
 3D has **chases and hiding**. Being caught by a chaser cuts to a text choice: a last chance.
+- **Noise**: running draws attention, crouching does less (Stav, 2026-12-08).
+- **No hiding in front of a hunter**: you have to break his line of sight first.
 
 ## 8. Language
 

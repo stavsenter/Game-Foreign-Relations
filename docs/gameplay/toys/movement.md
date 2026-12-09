@@ -82,3 +82,12 @@ _Being worked out with Stav._
 - A patron who turns violent: **P** is a placeholder trigger (Stav hasn't said what sets it off). It chases you, loses you if it can't see you, and if it catches you the game cuts to a placeholder text choice.
 
 Run it from the toy box (`res://toys/toy_menu.tscn`, under MOVEMENT) or open `bar_states.tscn` and press F6.
+
+#### Stav's feedback, round 1 (2026-12-08) and what changed
+
+Stav: "Remove hunted I dont like it, make it so fear shakes more, it should make it very difficult to take pictures. Talking to people shouldnt cover the whole screen, they should babble with the text appearing at the bottom and then a multiple choice question appearing near the bottom, think like in fallout 3. When caught by a patron he should hold you in front of him like hes deciding what to do with you (let you go, choke you out, turn you in), thats where a multiple choice action should come up."
+
+- **Hunted removed.** States are now 1 normal · 2 injured · 3 afraid.
+- **Fear shakes:** new `shake` value per state (afraid is highest), a tremor plus random jolts. It's 4× worse through the camera viewfinder (hold **Q**, left mouse takes the picture, a thumbnail shows what you got). The camera here is a stand-in so the shake can be felt; the real camera is the SLR toy in `game/toys/camera/slr_focus_wind`.
+- **Talking:** the bar stays on screen. The view turns to the person and zooms in a little, they babble (the letters murmur Stav picked, per-person pitch), the line types out at the bottom, then numbered choices appear under it (click or 1-3).
+- **Caught:** the patron holds you up in front of him with his arms out, and the choice comes up there: `[action 1-3]` placeholders. His decision (let you go / choke you out / turn you in) is **random for now**, because how your action affects it isn't decided. Let go drops you back; choke out and turn in fade to black and restart.
